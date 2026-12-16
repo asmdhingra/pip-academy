@@ -146,7 +146,7 @@ textarea{width:100%;min-height:160px;font:14px/1.4 ui-monospace,monospace;border
 {
 /* ================= storage ================= */
 const KEY='pipacademy.v1';
-const DEF=()=>({name:'',created:Date.now(),stars:0,stickers:[],skills:{},days:{},streak:{last:'',n:0},plan:null,explain:{},moods:[],moves:0,predictions:{n:0,ok:0},settings:{voice:true,auto:true,rate:0.9,rounds:3}});
+const DEF=()=>({name:'',created:Date.now(),stars:0,stickers:[],skills:{},days:{},streak:{last:'',n:0},plan:null,explain:{},moods:[],journal:[],draft:'',moves:0,predictions:{n:0,ok:0},settings:{voice:true,auto:true,rate:0.9,rounds:3}});
 let S;
 try{S=Object.assign(DEF(),JSON.parse(localStorage.getItem(KEY)||'{}'))}catch(e){S=DEF()}
 S.settings=Object.assign(DEF().settings,S.settings||{});
@@ -359,9 +359,67 @@ B.bwords=[
 [5,'A dancer’s barre is…','A rail to hold while warming up',['A chocolate','A shoe'],'Dancers warm up holding the barre.'],
 [5,'Why do dancers "spot" in a pirouette?','So they do not get dizzy',['To find their friends','To look at the floor'],'Keep your eyes on one spot and whip your head around.']];
 
+// [level, question, correct, [wrong], explanation, fun fact shown first]
+B.susan=[
+[1,'What kind of animal is Susan?','An amphibian',['A fish','A bird'],'Axolotls are amphibians, like frogs.','Hi, I am Susan the Axolotl! I am a kind of salamander. Salamanders are amphibians, just like frogs.'],
+[1,'What are Susan’s frilly crowns for?','Breathing underwater',['Hearing music','Catching the sun'],'Her frilly gills take air from the water.','See my frilly crown? Those are my gills! I use them to breathe underwater.'],
+[1,'Where do axolotls live?','In water',['In trees','In deserts'],'Axolotls live in water their whole lives.','I live in water all my life. Wild axolotls live in lakes and canals near Mexico City.'],
+[2,'What can an axolotl do if it hurts its leg?','Grow a new one',['Borrow one','Nothing at all'],'Axolotls are regeneration superstars!','I have a superpower: if I lose a leg or my tail, I can grow a brand new one!'],
+[2,'How many legs does Susan have?','4',['2','6'],'Axolotls have four little legs.','I have four little legs, tiny feet, and a long tail for swimming.'],
+[2,'What does Susan like to eat?','Worms and bugs',['Ice cream','Grass'],'Axolotls are hungry hunters.','Yum! I eat worms, insects and tiny fish. I suck my food in like a vacuum!'],
+[3,'Why do axolotls look like babies all their lives?','They keep their baby gills and stay in water',['They never eat','They are always sleeping'],'Most salamanders lose their gills and walk on land. Axolotls do not.','Most salamanders grow up and walk on land. I keep my baby gills and stay in water forever.'],
+[3,'Which colour can an axolotl be?','All of these',['Only pink','Only green'],'Axolotls can be pink, brown, gold, black or white.','Axolotls come in lots of colours: pink like me, brown, gold, black, and even white.'],
+[3,'Do axolotls like bright sunshine?','No, they like shady, cool water',['Yes, very hot and bright','They live in the sun on rocks'],'Cool, shady water keeps axolotls healthy.','I like cool, shady water. Too much bright light and warm water makes me grumpy.'],
+[4,'Wild axolotls are critically endangered. What does that mean?','Very few are left in the wild',['There are millions','They are very dangerous'],'Pollution and lost homes are the problem.','In the wild there are very few of us left. Dirty water and lost homes make it hard for us.'],
+[4,'What helps wild axolotls survive?','Clean water in their lakes',['More rubbish','Louder boats'],'People are working to clean the canals.','Scientists and farmers near Mexico City are working to keep our water clean.'],
+[5,'Axolotls can regrow parts of their heart. Why do scientists study them?','To learn how bodies heal',['To teach them to talk','To make them fly'],'Maybe one day it will help people heal too.','I can even regrow parts of my heart and brain! Scientists study us to learn how bodies heal.'],
+[5,'Axolotls can live about…','10 to 15 years',['1 week','100 years'],'With good care, axolotls live a long time.','With good care, an axolotl can live for 10 to 15 years.']];
+B.dolphins=[
+[1,'Is a dolphin a fish?','No, it is a mammal',['Yes, it is a fish','It is a bird'],'Dolphins breathe air and drink milk as babies, like us.','Dolphins live in the sea, but they are mammals, like you and me.'],
+[1,'How does a dolphin breathe?','Through a blowhole on its head',['Through gills','It does not breathe'],'Dolphins come up to the surface to breathe air.','Dolphins breathe air through a blowhole on top of their heads.'],
+[1,'What is a baby dolphin called?','A calf',['A puppy','A kitten'],'Calves drink milk from their mums.','A baby dolphin is called a calf. It drinks milk from its mum.'],
+[2,'A group of dolphins is called a…','Pod',['Herd','Flock'],'Dolphins love company.','Dolphins live and play together in groups called pods.'],
+[2,'How do dolphins find food in murky water?','Clicks and echoes',['Smelling flowers','A torch'],'This is called echolocation.','Dolphins make clicks. The echoes bounce back and tell them where fish are. That is echolocation.'],
+[2,'Which swimming kick is named after dolphins?','Dolphin kick',['Frog kick','Duck kick'],'Butterfly swimmers do a dolphin kick.','Dolphins swim by moving their tail up and down. Butterfly swimmers copy them with a dolphin kick!'],
+[3,'Where can you see dolphins near Brisbane?','Moreton Bay',['In the city mall','In a creek in the hills'],'Bottlenose and humpback dolphins live in Moreton Bay.','Wild dolphins live in Moreton Bay, right near Brisbane!'],
+[3,'Each dolphin has its own special whistle. It is like a…','Name',['Song for birthdays','Snore'],'Dolphins call each other by their whistles.','Every dolphin has its own signature whistle, a bit like a name.'],
+[3,'Dolphins’ tails move…','Up and down',['Side to side','Round and round'],'Fish tails go side to side. Dolphin tails go up and down.','Fish wiggle their tails side to side. Dolphins move their tails up and down.'],
+[4,'How do dolphins sleep without drowning?','Half their brain rests at a time',['They sleep on the beach','They never sleep'],'The awake half remembers to breathe.','Dolphins rest one half of their brain at a time, so they can still swim up to breathe.'],
+[4,'The fins on a dolphin’s tail are called…','Flukes',['Feet','Wings'],'Flukes push the dolphin forward.','A dolphin’s tail has two flat fins called flukes.'],
+[5,'How can people help dolphins?','Keep rubbish out of the ocean',['Feed them chips','Chase them in boats'],'Plastic and fishing line can hurt dolphins.','Rubbish, fishing line and noisy boats can hurt dolphins. Clean oceans keep them safe.'],
+[5,'Which of these is also a kind of dolphin?','An orca',['A shark','A stingray'],'Orcas, or killer whales, are the biggest dolphins.','Surprise! Orcas, also called killer whales, are the biggest dolphins of all.']];
+B.amphib=[
+[1,'Which one is an amphibian?','🐸 Frog',['🦎 Lizard','🐍 Snake'],'Lizards and snakes are reptiles with dry, scaly skin.','Amphibians are animals like frogs, toads and salamanders. Most live part of their life in water and part on land.'],
+[1,'What does a frog egg hatch into?','A tadpole',['A chick','A caterpillar'],'Tadpoles swim with tails and breathe with gills.','Frogs lay eggs in water. The eggs hatch into tadpoles.'],
+[2,'Put the frog life cycle in order. What comes after the tadpole?','Froglet',['Egg','Chick'],'Egg, tadpole, froglet, frog!','A tadpole grows legs and becomes a froglet. Then its tail disappears and it is a frog.'],
+[2,'How does amphibian skin feel?','Smooth and wet',['Furry','Covered in feathers'],'Amphibians must keep their skin moist.','Amphibians have smooth, wet skin. They can even drink water through their skin!'],
+[2,'Which frog lives around Brisbane?','Green tree frog',['Polar frog','Desert camel frog'],'Green tree frogs love bathrooms and water tanks!','The green tree frog lives around Brisbane. You might hear it after rain.'],
+[3,'Why do frogs croak?','To call to other frogs',['Because they are cold','To scare the moon'],'Mostly the boy frogs call.','Frogs croak to call to each other, especially after rain.'],
+[3,'Tadpoles breathe with gills. Grown-up frogs breathe with…','Lungs and their skin',['Gills only','Their feet'],'Frogs change a lot as they grow.','As a tadpole becomes a frog, it grows lungs and starts breathing air.'],
+[3,'What is the difference between a frog and a toad?','Toads have drier, bumpy skin',['Toads can fly','Frogs have fur'],'Toads also walk more than they hop.','Frogs usually have smooth, wet skin and long legs. Toads have drier, bumpy skin and shorter legs.'],
+[4,'Cane toads in Queensland are a problem because…','They are poisonous to animals that eat them',['They sing too loudly','They are very rare'],'They were brought here in 1935 and spread everywhere.','Cane toads are not from Australia. They were brought to Queensland in 1935 and now harm native animals.'],
+[4,'Amphibians are cold-blooded. That means…','Their body is as warm or cool as their surroundings',['They are always cold','They live in snow'],'They warm up in the sun and cool down in the shade.','Amphibians cannot make their own body heat. They warm up or cool down with the air and water.'],
+[5,'Why are frogs called “nature’s alarm bells”?','Their skin shows quickly when water is polluted',['They ring like bells','They wake people up'],'Healthy frogs often mean a healthy creek.','Frogs drink and breathe through their skin, so pollution affects them first.'],
+[5,'Which amphibian keeps its gills and never leaves the water?','The axolotl',['The cane toad','The tree frog'],'That is Susan!','Most amphibians leave the water as adults. One famous amphibian never does…']];
+B.wildlife=[
+[1,'Where does a baby kangaroo live?','In its mum’s pouch',['In a nest','In a cave'],'A baby kangaroo is called a joey.','A baby kangaroo is called a joey. It lives in its mum’s pouch.'],
+[1,'How long can a koala sleep each day?','Up to 20 hours',['1 hour','No sleep at all'],'Gum leaves give them only a little energy.','Koalas sleep up to 20 hours a day!'],
+[1,'Which bird sounds like it is laughing?','Kookaburra',['Penguin','Emu'],'Kookaburras laugh to mark their territory.','The kookaburra’s call sounds like a big laugh.'],
+[2,'Which Australian animals lay eggs?','Platypus and echidna',['Kangaroo and koala','Dog and cat'],'They are special mammals called monotremes.','Pip is a platypus! Platypuses and echidnas are mammals that lay eggs.'],
+[2,'What shape is wombat poo?','Cube-shaped',['Star-shaped','Round like a ball'],'Cubes do not roll away, so they mark the wombat’s home.','Wombats do cube-shaped poo. True!'],
+[2,'Which is the fastest land animal?','Cheetah',['Elephant','Snail'],'Cheetahs can run as fast as a car on a highway.','The cheetah is the fastest runner on land.'],
+[3,'Animals awake at night are called…','Nocturnal',['Sleepy','Daytime'],'Owls, possums and bats are nocturnal.','Owls, possums and many bats sleep in the day and are awake at night.'],
+[3,'What is the biggest animal that has ever lived?','Blue whale',['Elephant','T. rex'],'A blue whale’s heart is as big as a small car.','The blue whale is bigger than any dinosaur!'],
+[3,'Why is a stick insect shaped like a stick?','To hide from hungry birds',['To build nests','To keep warm'],'Hiding by looking like your home is called camouflage.','Some animals blend into their home so they can hide. That is camouflage.'],
+[4,'An animal that eats only plants is a…','Herbivore',['Carnivore','Robot'],'Koalas and kangaroos are herbivores.','Herbivores eat plants. Carnivores eat meat. Omnivores eat both.'],
+[4,'Which is a habitat?','A rainforest',['A shopping trolley','A pencil case'],'A habitat is the place an animal lives and finds what it needs.','A habitat is an animal’s home: where it finds food, water and shelter.'],
+[4,'Penguins cannot fly, but they are great at…','Swimming',['Climbing trees','Digging tunnels'],'Their wings work like flippers.','Penguins use their wings like flippers to zoom through the water.'],
+[5,'Why do some animals migrate?','To find food or warmth in another place',['To go on holiday','Because they are lost'],'Humpback whales swim past Queensland every winter.','Humpback whales travel thousands of kilometres past Queensland every year.'],
+[5,'An elephant’s trunk is used for…','All of these: smelling, drinking and hugging',['Only smelling','Only drinking'],'A trunk has thousands of muscles.','An elephant’s trunk can smell, drink, lift logs and give hugs.']];
+
 /* ================= generators ================= */
 const recent={};
-function bankGen(id){return lvl=>{const bank=B[id];const r=recent[id]||(recent[id]=[]);let pool=bank.filter(b=>b[0]<=lvl&&b[0]>=lvl-1&&!r.includes(b[1]));if(pool.length<2)pool=bank.filter(b=>b[0]<=lvl&&!r.includes(b[1]));if(!pool.length){r.length=0;pool=bank.filter(b=>b[0]<=lvl)}const b=P(pool);r.push(b[1]);if(r.length>6)r.shift();return mkq(b[1],b[2],b[3],{why:b[4],sm:String(b[2]).length>12||b[3].some(x=>x.length>12),n:b[3].length+1})}}
+function bankGen(id){return lvl=>{const bank=B[id];const r=recent[id]||(recent[id]=[]);let pool=bank.filter(b=>b[0]<=lvl&&b[0]>=lvl-1&&!r.includes(b[1]));if(pool.length<2)pool=bank.filter(b=>b[0]<=lvl&&!r.includes(b[1]));if(!pool.length){r.length=0;pool=bank.filter(b=>b[0]<=lvl)}const b=P(pool);r.push(b[1]);if(r.length>6)r.shift();return mkq(b[1],b[2],b[3],{why:b[4],sm:String(b[2]).length>12||b[3].some(x=>x.length>12),n:b[3].length+1,story:b[5]?'💡 '+b[5]:undefined,say:b[5]?b[5]+' '+b[1]:undefined,host:id==='susan'?SUSAN:''})}}
 
 function gSkip(l){let step,start,back=false;
  if(l<=1){step=10;start=0}else if(l==2){step=P([5,10]);start=0}else if(l==3){step=P([2,5,10]);start=step*R(0,6)}
@@ -477,16 +535,27 @@ const SK={
  strokes:{t:'Swim strokes',sub:'Swimming',ac:'HPE F–2: movement knowledge',ic:'🏊‍♀️',st:2,gen:bankGen('strokes')},
  bwords:{t:'Ballet words',sub:'Ballet',ac:'The Arts: Dance F–2',ic:'🩰',st:2,gen:bankGen('bwords')},
  rhythm:{t:'Rhythm echo',sub:'Ballet',ac:'The Arts: Music F–2 (rhythm reading)',ic:'🥁',st:3,custom:'rhythm'},
- dance:{t:'Make a dance',sub:'Ballet',ac:'Dance + algorithms: sequence and repeat',ic:'✨',st:2,custom:'dance'}};
+ dance:{t:'Make a dance',sub:'Ballet',ac:'Dance + algorithms: sequence and repeat',ic:'✨',st:2,custom:'dance'},
+ susan:{t:'Susan the Axolotl',sub:'Wildlife',ac:'AC9S1U01 (needs and features of animals)',ic:'<svg viewBox="0 0 60 40" width="1.2em" height="0.9em" style="vertical-align:middle"><g stroke="#e0457b" stroke-width="4" stroke-linecap="round"><path d="M34 12 l-5 -9"/><path d="M42 10 l2 -9"/><path d="M50 13 l7 -7"/></g><ellipse cx="22" cy="26" rx="20" ry="9" fill="#ffb3cc"/><circle cx="42" cy="22" r="13" fill="#ffc2d6"/><circle cx="38" cy="20" r="2.5" fill="#222"/><circle cx="47" cy="20" r="2.5" fill="#222"/></svg>',st:2,gen:bankGen('susan')},
+ dolphins:{t:'Dolphins',sub:'Wildlife',ac:'AC9S1U01 · reading for information',ic:'🐬',st:2,gen:bankGen('dolphins')},
+ amphib:{t:'Frogs & amphibians',sub:'Wildlife',ac:'AC9S1U01 · life cycles (Year 2 stretch, AC9S2U01)',ic:'🐸',st:2,gen:bankGen('amphib')},
+ wildlife:{t:'Wildlife fun facts',sub:'Wildlife',ac:'AC9S1U01 · habitats',ic:'🦘',st:2,gen:bankGen('wildlife')},
+ write:{t:'My journal',sub:'English',ac:'AC9E1LY06 (create and edit short texts)',ic:'✏️',st:2,custom:'write'},
+ memory:{t:'Animal memory',sub:'Games',ac:'Working memory and attention',ic:'🃏',st:2,custom:'memory'},
+ bubbles:{t:'Bubble pop',sub:'Games',ac:'Quick recall: numbers, words, animals',ic:'🫧',st:2,custom:'bubbles'},
+ echo:{t:'Ballet echo',sub:'Games',ac:'Sequence memory and music',ic:'🎶',st:2,custom:'echo'}};
 SK.sink.t='Sink or float?';SK.sink.ic='🫧';
 const WORLDS=[
  {id:'maths',t:'Number Lagoon',ic:'🔢',c:'#ff4f8b',s:['skip','add','place','share','coins','data','time','pattern']},
- {id:'english',t:'Story Reef',ic:'📖',c:'#7a5cff',s:['infer','phonics','sounds','sight','punct','conj']},
+ {id:'english',t:'Story Reef',ic:'📖',c:'#7a5cff',s:['write','infer','phonics','sounds','sight','punct','conj']},
  {id:'science',t:'Discovery Lab',ic:'🔬',c:'#21a366',s:['sink','needs','changes','forces']},
  {id:'ai',t:'Robot Cove',ic:'🤖',c:'#1d5fa8',s:['code','teach','aiwise']},
  {id:'sport',t:'Sports Field',ic:'⚽',c:'#f07b1a',s:['move','feel','team']},
  {id:'swim',t:'Swim Club',ic:'🏊‍♀️',c:'#06a3c4',s:['skip','safety','strokes','sink']},
- {id:'ballet',t:'Ballet Studio',ic:'🩰',c:'#d6458f',s:['bwords','dance','rhythm','pattern']}];
+ {id:'ballet',t:'Ballet Studio',ic:'🩰',c:'#d6458f',s:['bwords','dance','rhythm','pattern']},
+ {id:'wild',t:'Wild World',ic:'🐾',c:'#2e8b57',s:['susan','dolphins','amphib','wildlife']},
+ {id:'games',t:'Game Park',ic:'🎮',c:'#c2410c',s:['bubbles','memory','echo']},
+ {id:'journal',t:'My Journal',ic:'✏️',c:'#5b6b7a',s:['write']}];
 const sk=id=>S.skills[id]||(S.skills[id]={a:0,c:0,lvl:SK[id].st,run:0,last:'',hist:[]});
 function record(id,ok){const s=sk(id);s.a++;if(ok)s.c++;s.hist.push(ok?1:0);if(s.hist.length>20)s.hist.shift();s.last=today();s.run=ok?(s.run>0?s.run+1:1):(s.run<0?s.run-1:-1);if(s.run>=3&&s.lvl<5){s.lvl++;s.run=0;return 'up'}if(s.run<=-2&&s.lvl>1){s.lvl--;s.run=0}return ''}
 function addStars(n){S.stars+=n;const want=Math.floor(S.stars/15);let got=null;while(S.stickers.length<Math.min(want,STICKERS.length)){const left=STICKERS.filter(x=>!S.stickers.includes(x));got=left[0];S.stickers.push(got)}return got}
@@ -497,7 +566,7 @@ function logDay(mins,rounds){const d=today();const x=S.days[d]||(S.days[d]={m:0,
 const FOCUS_ROT=['skip','infer','conj','punct','add','share','skip','infer','code'];
 function plan(){const d=today();if(S.plan&&S.plan.d===d)return S.plan;const n=S.settings.rounds;const idx=Object.keys(S.days).length;const first=FOCUS_ROT[idx%FOCUS_ROT.length];const subs=['Maths','English','Science','AI & coding'];const used=[first];
  const pickLeast=f=>{const c=Object.keys(SK).filter(k=>f(SK[k])&&!used.includes(k)&&k!=='move'&&k!=='feel');c.sort((a,b)=>(sk(a).a-sk(b).a)||(Math.random()-.5));used.push(c[0]);return c[0]};
- const items=[first];const fsub=SK[first].sub;items.push(pickLeast(s=>subs.includes(s.sub)&&s.sub!==fsub));if(n>=3)items.push(pickLeast(s=>s.sub==='Ballet'||s.sub==='Swimming'));if(n>=4)items.push(pickLeast(s=>subs.includes(s.sub)));items.push('move');
+ const items=[first];const fsub=SK[first].sub;items.push(pickLeast(s=>subs.includes(s.sub)&&s.sub!==fsub));if(n>=3)items.push(pickLeast(s=>s.sub==='Ballet'||s.sub==='Swimming'||s.sub==='Wildlife'));if(n>=4)items.push(pickLeast(s=>subs.includes(s.sub)));items.push('move');
  S.plan={d,items:items.slice(0,n+1),done:[]};save();return S.plan}
 
 /* ================= views ================= */
@@ -524,7 +593,7 @@ function nextQ(){if(RUN.i>=RUN.n)return finish();const lvl=sk(RUN.id).lvl;const 
  const follow=ok&&q.clue?()=>showFollow(q.clue,'clue'):ok&&q.explain&&Math.random()<.45?()=>showFollow({q:'How did you work it out?',opts:q.explain,any:true},'explain'):null;
  if(follow)later(follow,1100);else later(()=>{RUN.i++;nextQ()},ok?1100:1900)})}
 function showQ(q,done){let tries=0;const html=q.html;
- app.innerHTML=qbar()+`<section class="qcard"><button class="say" id="say" aria-label="Read aloud">🔊</button>${q.story?`<div class="story">${esc(q.story)}</div>`:''}<div class="qtext">${esc(q.q)}</div>${q.vis?`<div class="vis">${q.vis}</div>`:''}<div class="opts ${q.opts.length>2&&q.sm&&q.opts.some(o=>o.length>22)?'one':''}">${q.opts.map((o,i)=>`<button class="opt ${q.sm?'sm':''}" data-i="${i}">${html?o:esc(o)}</button>`).join('')}</div><div class="fb" id="fb"></div></section>`;
+ app.innerHTML=qbar()+`<section class="qcard"><button class="say" id="say" aria-label="Read aloud">🔊</button>${q.host?`<div style="text-align:center">${q.host}</div>`:''}${q.story?`<div class="story">${esc(q.story)}</div>`:''}<div class="qtext">${esc(q.q)}</div>${q.vis?`<div class="vis">${q.vis}</div>`:''}<div class="opts ${q.opts.length>2&&q.sm&&q.opts.some(o=>o.length>22)?'one':''}">${q.opts.map((o,i)=>`<button class="opt ${q.sm?'sm':''}" data-i="${i}">${html?o:esc(o)}</button>`).join('')}</div><div class="fb" id="fb"></div></section>`;
  bindQuit();const speak=()=>say(q.say||q.q);$('#say').onclick=speak;if(S.settings.auto)speak();
  app.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{const i=+b.dataset.i;if(i===q.ans){b.classList.add('right');app.querySelectorAll('.opt').forEach(x=>x.disabled=true);sfx.good();const praise=tries?'You got it!':P(['Brilliant!','Yes!','Super!','Well done!','Fantastic!','You are a star!']);$('#fb').textContent='⭐ '+praise+(q.why&&tries?' '+q.why:'');say(praise+(q.why&&tries?' '+q.why:''));done(tries===0)}
   else{tries++;b.classList.add('wrong');b.disabled=true;sfx.bad();if(tries>=2){const r=app.querySelectorAll('.opt')[q.ans];r.classList.add('right');app.querySelectorAll('.opt').forEach(x=>x.disabled=true);const m='The answer is '+(html?'this one':q.opts[q.ans])+'. '+(q.why||'');$('#fb').textContent=m;say(m);done(false)}else{$('#fb').textContent='Good try! Have another go.';say('Good try! Have another go.')}}})}
@@ -616,9 +685,51 @@ CUSTOM.dance=()=>{let seq=[],rep=1;RUN.n=1;
   app.innerHTML=qbar()+`<section class="qcard" style="text-align:center"><p style="font-size:20px">Your dance is an algorithm: steps in order${rep>1?', repeated '+rep+' times (a loop!)':''}.</p><div id="stage"><div class="qtext" style="margin:0">Get ready… first position!</div></div></section>`;bindQuit();say('Get ready. First position!',()=>later(next,300))};
  render();say('Make your own dance! Pick 4 moves.')};
 
+/* ================= round 2: journal and games ================= */
+const SUSAN=`<svg viewBox="0 0 140 90" width="150" aria-label="Susan the axolotl"><g stroke="#e0457b" stroke-width="5" stroke-linecap="round" fill="none"><path d="M88 24 l-8 -14"/><path d="M96 20 l2 -15"/><path d="M104 24 l10 -12"/><path d="M88 52 l-10 10"/><path d="M104 52 l12 8"/></g><path d="M10 52 Q30 30 60 44 L60 60 Q30 66 10 52Z" fill="#ffb3cc"/><ellipse cx="62" cy="52" rx="28" ry="15" fill="#ffc2d6"/><circle cx="96" cy="38" r="20" fill="#ffc2d6"/><circle cx="92" cy="33" r="3.5" fill="#222"/><circle cx="106" cy="33" r="3.5" fill="#222"/><path d="M92 44 Q99 50 106 44" stroke="#a33" stroke-width="2.5" fill="none"/><circle cx="88" cy="42" r="3" fill="#ff7aa8"/><circle cx="110" cy="42" r="3" fill="#ff7aa8"/><ellipse cx="50" cy="66" rx="6" ry="3" fill="#ff9bb8"/><ellipse cx="72" cy="66" rx="6" ry="3" fill="#ff9bb8"/></svg>`;
+const PROMPTS=['Write about the best swim you ever had.','If Susan the Axolotl came to your house, what would you do together?','Write about your favourite ballet move and how it feels.','Pretend you are a dolphin. What did you do today?','Write a story about a frog who wanted to fly.','What would you invent to help wild animals?','Write about your best friend and why they are special.','Write about a time you felt really proud.','If you could talk to any animal, who would it be and what would you ask?','Write about what you did on the weekend. Use "and", "but" or "because".','Describe a rainforest. What can you see, hear and smell?','Write a letter to Pip the platypus.'];
+CUSTOM.write=()=>{let prompt=P(PROMPTS);RUN.n=1;const draft=(S.draft||'');
+ const draw=()=>{app.innerHTML=qbar()+`<section class="qcard"><button class="say" id="say" aria-label="Read the idea">🔊</button><div class="qtext">My journal ✏️</div><div class="story" id="pr">💡 ${esc(prompt)}</div><div class="row" style="justify-content:flex-start;margin:0 0 10px"><button class="sbtn" id="np">New idea</button><button class="sbtn" id="own">My own idea</button></div><textarea id="wt" style="font:24px/1.5 var(--font);min-height:220px" placeholder="Start writing here…" autocapitalize="sentences"></textarea><p class="note" id="wc">0 words. Tip: tap the microphone on the keyboard to say words out loud.</p><div class="row"><button class="big alt" id="rd">🔊 Read it to me</button><button class="big" id="sv">Save ⭐</button></div><div class="fb" id="fb"></div></section>`;bindQuit();
+  const wt=$('#wt');wt.value=draft;const wc=()=>{const n=(wt.value.match(/[A-Za-z']+/g)||[]).length;$('#wc').firstChild.textContent=n+' word'+(n==1?'':'s')+'. Tip: tap the microphone on the keyboard to say words out loud.';S.draft=wt.value;save()};wt.oninput=wc;wc();
+  $('#say').onclick=()=>say(prompt);$('#np').onclick=()=>{prompt=P(PROMPTS.filter(p=>p!==prompt));$('#pr').textContent='💡 '+prompt;say(prompt)};$('#own').onclick=()=>{prompt='My own idea';$('#pr').textContent='💡 Write about anything you like!';say('Write about anything you like!')};
+  $('#rd').onclick=()=>{const t=wt.value.trim();say(t?t:'Write something first, then I will read it to you.')};
+  $('#sv').onclick=()=>{const t=wt.value.trim();const n=(t.match(/[A-Za-z']+/g)||[]).length;if(n<3){$('#fb').textContent='Write at least 3 words first.';say('Write at least 3 words first.');return}
+   S.journal=S.journal||[];S.journal.push({d:today(),p:prompt,t:t.slice(0,4000)});S.draft='';record('write',true);save();const stars=Math.min(5,1+Math.floor(n/10));RUN.ok=stars;say('Saved! Wonderful writing.');finish(stars)}};
+ draw();say('My journal. Here is an idea: '+prompt)};
+const MEMS=['🐸','🐬','🦘','🐨','🐢','🦋','🦉','🐧'];
+CUSTOM.memory=()=>{RUN.n=1;const lvl=sk('memory').lvl;const pairs=lvl<=2?4:lvl<=4?6:8;const deck=shuf(shuf(MEMS).slice(0,pairs).flatMap(e=>[e,e]));const open=[],got=new Set();let moves=0,lock=false;
+ const draw=()=>{app.innerHTML=qbar()+`<section class="qcard"><button class="say" id="say">🔊</button><div class="qtext">Animal memory! Find the pairs.</div><p style="margin:0 0 10px;font-weight:800">Turns: ${moves} · Pairs: ${got.size/2} of ${pairs}</p><div class="cards" style="grid-template-columns:repeat(${pairs<=4?4:4},minmax(0,1fr))">${deck.map((e,i)=>`<button data-i="${i}" class="${got.has(i)?'yes':open.includes(i)?'on':''}" aria-label="card ${i+1}">${got.has(i)||open.includes(i)?e:'❓'}</button>`).join('')}</div></section>`;bindQuit();$('#say').onclick=()=>say('Turn over two cards. Find the matching animals.');
+  app.querySelectorAll('.cards button').forEach(b=>b.onclick=()=>{const i=+b.dataset.i;if(lock||got.has(i)||open.includes(i))return;open.push(i);sfx.tick();if(open.length===2){moves++;const[a,c]=open;if(deck[a]===deck[c]){got.add(a);got.add(c);open.length=0;sfx.good();if(got.size===deck.length){draw();const stars=moves<=pairs+2?5:moves<=pairs*2?4:3;record('memory',moves<=pairs*2);RUN.ok=stars;later(()=>finish(stars),900);return}}else{lock=true;draw();later(()=>{open.length=0;lock=false;draw()},900);return}}draw()})};
+ draw();say('Animal memory! Turn over two cards to find the pairs.')};
+const BUB_RULES=[
+ {l:1,t:'Pop the animals that live in water!',yes:['🐟','🐬','🐙','🦀','🐳','🐠'],no:['🐶','🐱','🐮','🦒','🐔','🐴']},
+ {l:1,t:'Pop the even numbers!',gen:()=>{const n=R(1,20);return[n,n%2===0]}},
+ {l:2,t:'Pop the numbers you say when counting by 5s!',gen:()=>{const n=Math.random()<.5?5*R(1,12):R(1,60);return[n,n%5===0]}},
+ {l:2,t:'Pop the amphibians!',yes:['frog','toad','axolotl','newt','tadpole','salamander'],no:['lizard','snake','fish','koala','eagle','turtle']},
+ {l:3,t:'Pop the words that rhyme with "cat"!',yes:['hat','mat','bat','sat','rat','flat'],no:['dog','sun','cup','pen','fish','bed']},
+ {l:3,t:'Pop the sums that make 10!',gen:()=>{const a=R(1,9),ok=Math.random()<.5,b=ok?10-a:R(1,9);return[a+'+'+b,a+b===10]}},
+ {l:4,t:'Pop the numbers bigger than 50!',gen:()=>{const n=R(10,99);return[n,n>50]}},
+ {l:4,t:'Pop the nouns (naming words)!',yes:['dog','tree','pool','shoe','frog','ball'],no:['run','jump','big','happy','swim','red']},
+ {l:5,t:'Pop the numbers in the 3s count!',gen:()=>{const n=Math.random()<.5?3*R(1,12):R(1,36);return[n,n%3===0]}}].filter(r=>r.gen||r.no.length);
+CUSTOM.bubbles=()=>{RUN.n=1;const lvl=sk('bubbles').lvl;const rule=P(BUB_RULES.filter(r=>r.l<=lvl));let score=0,miss=0,time=30;const run=RUN;
+ const item=()=>{if(rule.gen)return rule.gen();const ok=Math.random()<.5;return[P(ok?rule.yes:rule.no),ok]};
+ app.innerHTML=qbar()+`<section class="qcard" style="padding:12px"><div class="qtext" style="margin-right:0">${esc(rule.t)}</div><p style="margin:0;font-weight:800" id="sc">⭐ 0 · ⏱ 30</p><div id="tank" style="position:relative;height:min(60vh,520px);overflow:hidden;border-radius:20px;background:linear-gradient(#bfeaf7,#0a7ea4);margin-top:8px"></div></section>`;bindQuit();say(rule.t);
+ const tank=$('#tank');const upd=()=>{const e=$('#sc');if(e)e.textContent='⭐ '+score+' · ⏱ '+time};
+ const spawn=()=>{if(RUN!==run||time<=0)return;const[lab,ok]=item();const b=document.createElement('button');const sz=R(78,96);b.textContent=lab;b.style.cssText=`position:absolute;left:${R(2,80)}%;bottom:-${sz}px;width:${sz}px;height:${sz}px;border-radius:50%;background:rgba(255,255,255,.85);box-shadow:inset -6px -6px 0 rgba(10,126,164,.2);font-size:${String(lab).length>3?20:30}px;font-weight:900;transition:bottom ${R(55,75)/10}s linear`;tank.appendChild(b);requestAnimationFrame(()=>requestAnimationFrame(()=>{b.style.bottom='110%'}));
+  b.onclick=()=>{if(b.dataset.p)return;b.dataset.p=1;if(ok){score++;sfx.good();b.style.background='#d8f5e6';b.textContent='✨'}else{miss++;sfx.bad();b.style.background='#fde3e1'}upd();window.setTimeout(()=>b.remove(),250)};window.setTimeout(()=>b.remove(),8000);later(spawn,lvl>=4?650:850)};
+ spawn();const iv=setInterval(()=>{if(RUN!==run){clearInterval(iv);return}time--;upd();if(time<=0){clearInterval(iv);const stars=Math.max(1,Math.min(6,Math.floor(score/3)-Math.floor(miss/3)));record('bubbles',score>=8&&miss<=3);RUN.ok=stars;say('Time is up! You popped '+score+' bubbles.');later(()=>finish(stars),1200)}},1000)};
+const ECHO=[['Plié','#ff4f8b',523],['Relevé','#ffc83d',659],['Sauté','#21a366',784],['Pirouette','#1d5fa8',988]];
+CUSTOM.echo=()=>{RUN.n=1;const seq=[];let pos=0,busy=true;const run=RUN;
+ const draw=()=>{app.innerHTML=qbar()+`<section class="qcard"><button class="say" id="say">🔊</button><div class="qtext">Ballet echo! Watch, then copy the moves.</div><p style="font-weight:800;margin:0 0 10px" id="st">Length: ${seq.length}</p><div class="opts">${ECHO.map((e,i)=>`<button class="opt" data-i="${i}" style="background:${e[1]};color:#fff;min-height:110px">${e[0]}</button>`).join('')}</div><div class="fb" id="fb"></div></section>`;bindQuit();$('#say').onclick=()=>say('Watch the moves light up, then tap them in the same order.');
+  app.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{if(busy)return;const i=+b.dataset.i;flash(i);if(i!==seq[pos]){busy=true;sfx.bad();const best=seq.length-1;const stars=Math.max(1,Math.min(6,best-1));record('echo',best>=5);RUN.ok=stars;$('#fb').textContent='Oops! You remembered '+best+' moves in a row.';say('Oops! You remembered '+best+' moves in a row. Brilliant memory!');later(()=>finish(stars),2200);return}pos++;if(pos===seq.length){busy=true;$('#fb').textContent='⭐ Yes! One more move…';later(addOne,900)}})};
+ const flash=i=>{const b=app.querySelectorAll('.opt')[i];if(!b)return;tone(ECHO[i][2],0,.35,'triangle',.22);b.style.filter='brightness(1.5)';b.style.transform='scale(1.06)';window.setTimeout(()=>{b.style.filter='';b.style.transform=''},380)};
+ const play=()=>{busy=true;let k=0;const step=()=>{if(RUN!==run)return;if(k>=seq.length){busy=false;pos=0;const f=$('#fb');if(f)f.textContent='Your turn!';return}flash(seq[k]);k++;later(step,650)};later(step,600)};
+ const addOne=()=>{seq.push(R(0,3));if(seq.length>=12){RUN.ok=6;record('echo',true);return finish(6)}draw();play()};
+ draw();say('Ballet echo! Watch the moves light up, then copy them.',()=>{if(RUN===run&&!seq.length)addOne()});later(()=>{if(!seq.length)addOne()},4000)};
+
 /* ================= grown-ups ================= */
 function gate(){VIEW='gate';const a=R(6,9),b=R(6,9);let v='';const draw=()=>{app.innerHTML=header()+`<section class="panel" style="text-align:center"><h2>Grown-ups only</h2><p style="font-size:20px">What is ${a} × ${b}?</p><div class="timer" style="font-size:54px;min-height:60px">${v||'&nbsp;'}</div><div class="keypad">${[1,2,3,4,5,6,7,8,9,'⌫',0,'OK'].map(k=>`<button data-k="${k}">${k}</button>`).join('')}</div></section>`;
- app.querySelectorAll('.keypad button').forEach(b=>b.onclick=()=>{const k=b.dataset.k;if(k==='⌫')v=v.slice(0,-1);else if(k==='OK'){if(+v===a*b)return parent();v=''}else if(v.length<3)v+=k;draw()})};draw();speechSynthesis&&speechSynthesis.cancel()}
+ app.querySelectorAll('.keypad button').forEach(btn=>btn.onclick=()=>{const k=btn.dataset.k;if(k==='⌫')v=v.slice(0,-1);else if(k==='OK'){if(+v===a*b)return grownups();v=''}else if(v.length<3)v+=k;draw()})};draw();speechSynthesis&&speechSynthesis.cancel()}
 const FOCUS=[
  {k:'Skip-counting patterns',why:'Teacher’s named next step in Maths (“identifying and extending skip-counting patterns”).',skills:['skip'],code:'AC9M1A01'},
  {k:'Explaining maths thinking',why:'Teacher: “developing her ability to explain and justify her thinking using mathematical language.”',explain:true,code:'Proficiency: reasoning'},
@@ -630,7 +741,7 @@ const FOCUS=[
  {k:'Inquiry: predict and check',why:'Science inquiry was Advancing; Humanities inquiry was “Demonstrating”. Practises predicting, then comparing.',skills:['sink'],pred:true,code:'AC9S1I01 · AC9S1I05'}];
 function stat(ids){let a=0,c=0,h=[],lv=0;ids.forEach(id=>{const s=sk(id);a+=s.a;c+=s.c;h=h.concat(s.hist);lv=Math.max(lv,s.lvl)});const rec=h.length?Math.round(100*h.reduce((x,y)=>x+y,0)/h.length):null;return{a,c,rec,lv}}
 function status(st){if(st.a<5)return['Just started','#8a99a6'];if(st.rec>=85&&st.lv>=4)return['Beyond Year 1','#7a5cff'];if(st.rec>=75)return['Secure','#21a366'];return['Practising','#f07b1a']}
-function parent(){VIEW='parent';const days=Object.keys(S.days).sort();const mins=days.reduce((s,d)=>s+S.days[d].m,0);const rounds=days.reduce((s,d)=>s+S.days[d].r,0);
+function grownups(){VIEW='parent';const days=Object.keys(S.days).sort();const mins=days.reduce((s,d)=>s+S.days[d].m,0);const rounds=days.reduce((s,d)=>s+S.days[d].r,0);
  const fa=FOCUS.map(f=>{let body='',st;if(f.explain){const n=S.explain._n||0;const strat=Object.entries(S.explain).filter(([k])=>!k.startsWith('_')).sort((a,b)=>b[1]-a[1]);body=`<p>${n} explanations given. ${strat.length?'Most used: '+strat.slice(0,3).map(([k,v])=>esc(k.toLowerCase())+' ('+v+')').join(', ')+'.':''} ${strat.find(([k])=>/just knew/i.test(k))&&(S.explain['I just knew it']||0)>n/2?'She mostly picks “I just knew it”. Ask her to say <i>how</i> she knew.':''}</p>`;st=n<3?['Just started','#8a99a6']:['Practising','#f07b1a'];if(n>=10&&(S.explain['I just knew it']||0)<n/2)st=['Secure','#21a366']}
   else if(f.moves){body=`<p>${S.moves} movement challenges completed.</p>`;st=S.moves<6?['Just started','#8a99a6']:S.moves<30?['Practising','#f07b1a']:['Secure','#21a366']}
   else{const s=stat(f.skills);st=status(s);body=`<div class="bar"><i style="width:${s.rec||0}%"></i></div><p>${s.a} questions · recent accuracy ${s.rec==null?'–':s.rec+'%'} · level ${s.lv} of 5 (3 = Year 1 standard, 4–5 = Year 2 stretch)</p>`;if(f.clue&&S.explain._clue)body+=`<p>Clue questions: ${S.explain._clueok||0} of ${S.explain._clue} correct.</p>`;if(f.pred&&S.predictions.n)body+=`<p>Predictions: ${S.predictions.ok} of ${S.predictions.n} matched the result.</p>`}
@@ -643,6 +754,7 @@ function parent(){VIEW='parent';const days=Object.keys(S.days).sort();const mins
  <h3>Last 7 days (minutes)</h3><div>${last7.map(([d,m])=>`<div style="display:flex;align-items:center;gap:8px"><span style="width:40px">${d}</span><div class="bar" style="flex:1;margin:4px 0"><i style="width:${100*m/mx}%"></i></div><span style="width:30px">${m}</span></div>`).join('')}</div>
  <h3>Report-card focus areas</h3><p class="note">Built from the Prep Semester 2 report. Her results were mostly Advancing or Extending, so most of these are extension, not catch-up.</p>${fa}
  <h3>Feelings check-ins</h3><p>${moods}</p>
+ <h3>Journal (${(S.journal||[]).length} entries)</h3>${(S.journal||[]).slice(-15).reverse().map(j=>`<div class="fa"><header><span>${esc(j.d)}</span><span class="note">${esc(j.p)}</span></header><p style="white-space:pre-wrap;-webkit-user-select:text;user-select:text">${esc(j.t)}</p></div>`).join('')||'<p>No journal entries yet.</p>'}
  <h3>Every skill</h3><div class="scroll"><table><thead><tr><th>Skill</th><th>Area</th><th>Curriculum link (v9)</th><th>Qs</th><th>Recent</th><th>Level</th></tr></thead><tbody>${rows}</tbody></table></div>
  <h3>Off-screen ideas this week</h3><ul><li>Skip count by 2s, 5s and 10s while swimming laps, climbing stairs or setting the table.</li><li>At bedtime stories, pause and ask: “How do you think she feels? What clue tells you?”</li><li>After maths homework ask: “How did you work that out? Could you do it another way?”</li><li>Write a 3-sentence recount of swimming or ballet using “and”, “but” and “because”.</li><li>Kick, throw and catch games in the park: her gross motor band was the lowest one, and a screen cannot build that.</li></ul>
  <h3>Settings</h3>
@@ -653,12 +765,12 @@ function parent(){VIEW='parent';const days=Object.keys(S.days).sort();const mins
  <h3>Copy progress</h3><p class="note">Select and copy this to share with her teacher or save it.</p><textarea readonly id="sum"></textarea>
  <div class="set"><button class="sbtn" id="cp">Copy</button><button class="sbtn" id="rs" style="background:#fde3e1">Reset all progress</button></div>
  <p class="note">Curriculum links: Australian Curriculum v9 Year 1 (QCAA alignment documents). Levels start at Year 1 standard and adapt: 3 right in a row moves up, 2 wrong in a row moves down.</p></section>`;
- $('#sum').value=summary();$('#svn').onclick=()=>{S.name=$('#nm').value.trim().slice(0,20);save();parent()};
- app.querySelectorAll('[data-s]').forEach(b=>b.onclick=()=>{S.settings[b.dataset.s]=!S.settings[b.dataset.s];save();parent()});app.querySelectorAll('[data-rate]').forEach(b=>b.onclick=()=>{S.settings.rate=+b.dataset.rate;save();parent();say('This is how fast I talk.')});
- app.querySelectorAll('[data-rounds]').forEach(b=>b.onclick=()=>{S.settings.rounds=+b.dataset.rounds;S.plan=null;save();parent()});$('#tv').onclick=()=>say('Hello! I am Pip the platypus.');
+ $('#sum').value=summary();$('#svn').onclick=()=>{S.name=$('#nm').value.trim().slice(0,20);save();grownups()};
+ app.querySelectorAll('[data-s]').forEach(b=>b.onclick=()=>{S.settings[b.dataset.s]=!S.settings[b.dataset.s];save();grownups()});app.querySelectorAll('[data-rate]').forEach(b=>b.onclick=()=>{S.settings.rate=+b.dataset.rate;save();grownups();say('This is how fast I talk.')});
+ app.querySelectorAll('[data-rounds]').forEach(b=>b.onclick=()=>{S.settings.rounds=+b.dataset.rounds;S.plan=null;save();grownups()});$('#tv').onclick=()=>say('Hello! I am Pip the platypus.');
  $('#cp').onclick=()=>{const t=$('#sum');t.select();try{navigator.clipboard.writeText(t.value).then(()=>{$('#cp').textContent='Copied ✓'},()=>{document.execCommand('copy');$('#cp').textContent='Copied ✓'})}catch(e){document.execCommand('copy')}};
- let rc=0;$('#rs').onclick=()=>{rc++;if(rc===1){$('#rs').textContent='Tap again to erase everything';return}const nm=S.name;S=DEF();S.name=nm;save();parent()}}
-function summary(){const L=[`Pip Academy progress — ${new Date().toLocaleDateString('en-AU')}`,`Days played: ${Object.keys(S.days).length}, stars: ${S.stars}`,''];Object.keys(SK).forEach(id=>{const s=sk(id);if(s.a)L.push(`${SK[id].t} (${SK[id].ac}): ${s.a} questions, ${Math.round(100*s.c/s.a)}% correct, level ${s.lvl}/5`)});L.push('',`Maths explanations given: ${S.explain._n||0}`,`Movement challenges: ${S.moves}`);return L.join('\n')}
+ let rc=0;$('#rs').onclick=()=>{rc++;if(rc===1){$('#rs').textContent='Tap again to erase everything';return}const nm=S.name;S=DEF();S.name=nm;save();grownups()}}
+function summary(){const L=[`Pip Academy progress — ${new Date().toLocaleDateString('en-AU')}`,`Days played: ${Object.keys(S.days).length}, stars: ${S.stars}`,''];Object.keys(SK).forEach(id=>{const s=sk(id);if(s.a)L.push(`${SK[id].t} (${SK[id].ac}): ${s.a} questions, ${Math.round(100*s.c/s.a)}% correct, level ${s.lvl}/5`)});L.push('',`Journal entries: ${(S.journal||[]).length}`,`Maths explanations given: ${S.explain._n||0}`,`Movement challenges: ${S.moves}`);return L.join('\n')}
 
 /* ================= onboarding ================= */
 function onboard(){VIEW='onboard';app.innerHTML=`<section class="panel" style="text-align:center"><div class="bounce">${PIP}</div><h2 style="font-size:clamp(28px,6vw,44px);color:var(--deep)">Hello! I am Pip.</h2><p style="font-size:22px">I am a platypus who loves swimming and ballet. What is your name?</p><input type="text" id="nm" autocomplete="off" placeholder="Your name" maxlength="20"><div class="row"><button class="big" id="go">Let’s go! ▶</button></div><p class="note">Grown-ups: the 🔒 button opens progress and settings. Turn the sound on and the silent switch off so Pip can talk.</p></section>`;
