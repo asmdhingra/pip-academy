@@ -1,0 +1,675 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<title>Pip Academy</title>
+<meta name="claude:search" content="Pip Academy is a playful learning app for a Year 1 child, led by Pip the platypus in a tutu. Children explore islands for maths, reading, science, AI and coding, sport, swimming and ballet, answering read-aloud questions with big buttons and earning stars and stickers. A grown-ups area shows progress by skill.">
+<meta name="description" content="Offline Year 1 learning adventures with Pip the platypus.">
+<meta name="theme-color" content="#0a7ea4">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Pip Academy">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="icon" href="icon-192.png">
+<style>
+:root{color-scheme:light;--pool:#0a7ea4;--deep:#065a78;--pink:#ff4f8b;--sun:#ffc83d;--ink:#14304a;--card:#fff;--soft:#e8f7fc;--good:#21a366;--bad:#e2574c;
+--font:ui-rounded,"SF Pro Rounded","Nunito","Arial Rounded MT Bold",system-ui,-apple-system,sans-serif}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%}
+body{margin:0;background:var(--pool);color:var(--ink);font:18px/1.4 var(--font);overflow-x:clip;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+body::before{content:"";position:fixed;inset:auto 0 0 0;height:38vh;background:linear-gradient(transparent,rgba(0,40,70,.35));pointer-events:none;z-index:-1}
+#app{max-width:1100px;margin:0 auto;padding:calc(env(safe-area-inset-top) + 10px) calc(env(safe-area-inset-right) + 14px) calc(env(safe-area-inset-bottom) + 24px) calc(env(safe-area-inset-left) + 14px);min-height:100%}
+button{font:inherit;color:inherit;border:0;cursor:pointer;touch-action:manipulation}
+button:focus-visible{outline:4px solid var(--sun);outline-offset:3px}
+h1,h2,h3{margin:0;line-height:1.1}
+.top{display:flex;align-items:center;gap:10px;color:#fff;margin-bottom:12px}
+.top .hi{flex:1;font-size:clamp(20px,4.5vw,30px);font-weight:800}
+.pill{background:rgba(255,255,255,.18);color:#fff;border-radius:999px;padding:8px 14px;font-weight:800;font-size:18px;display:inline-flex;align-items:center;gap:6px;min-height:48px}
+.ibtn{width:56px;height:56px;border-radius:18px;background:rgba(255,255,255,.18);color:#fff;font-size:26px;display:grid;place-items:center;flex:none}
+.hero{background:var(--card);border-radius:28px;padding:18px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:14px;align-items:center;box-shadow:0 8px 0 var(--deep)}
+.hero h2{font-size:clamp(26px,5vw,40px);color:var(--deep)}
+.hero p{margin:6px 0 12px}
+.plan{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+.plan span{background:var(--soft);border-radius:14px;padding:6px 10px;font-weight:700;font-size:16px}
+.plan span.done{background:#d8f5e6;text-decoration:line-through;opacity:.75}
+.big{background:var(--pink);color:#fff;font-size:clamp(22px,4vw,28px);font-weight:900;border-radius:22px;padding:16px 26px;min-height:68px;box-shadow:0 6px 0 #c42a63}
+.big:active{transform:translateY(4px);box-shadow:0 2px 0 #c42a63}
+.big.alt{background:var(--sun);color:var(--ink);box-shadow:0 6px 0 #c9951a}
+.big.blue{background:var(--pool);box-shadow:0 6px 0 var(--deep)}
+.worlds{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:14px;margin-top:18px}
+.world{border-radius:24px;padding:16px 10px;min-height:150px;color:#fff;font-weight:900;font-size:20px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;text-align:center;box-shadow:0 6px 0 rgba(0,0,0,.22)}
+.world b{font-size:52px;line-height:1}
+.world:active{transform:translateY(4px);box-shadow:0 2px 0 rgba(0,0,0,.22)}
+.panel{background:var(--card);border-radius:28px;padding:18px;box-shadow:0 8px 0 var(--deep)}
+.ptitle{display:flex;align-items:center;gap:12px;margin-bottom:14px}
+.ptitle h2{font-size:clamp(24px,5vw,34px)}
+.acts{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px}
+.act{background:var(--soft);border-radius:20px;padding:14px;min-height:96px;display:flex;align-items:center;gap:12px;text-align:left;font-weight:800;font-size:20px}
+.act b{font-size:42px}
+.act small{display:block;font-weight:600;font-size:14px;color:#47637a}
+.lv{display:inline-flex;gap:3px;margin-top:4px}.lv i{width:10px;height:10px;border-radius:50%;background:#c6dde8}.lv i.on{background:var(--pink)}
+.qbar{display:flex;align-items:center;gap:10px;margin-bottom:10px}
+.dots{flex:1;display:flex;gap:8px;justify-content:center}
+.dots i{width:16px;height:16px;border-radius:50%;background:rgba(255,255,255,.3)}.dots i.ok{background:var(--sun)}.dots i.no{background:#9fd3e6}.dots i.now{outline:3px solid #fff}
+.qcard{background:var(--card);border-radius:28px;padding:clamp(14px,3vw,26px);box-shadow:0 8px 0 var(--deep);position:relative}
+.qtext{font-size:clamp(22px,4.6vw,32px);font-weight:800;margin:0 56px 12px 0;white-space:pre-line}
+.say{position:absolute;right:14px;top:14px;width:56px;height:56px;border-radius:18px;background:var(--sun);font-size:28px;display:grid;place-items:center}
+.vis{margin:6px 0 14px;display:flex;justify-content:center;flex-wrap:wrap;gap:8px;font-size:clamp(28px,6vw,44px)}
+.opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.opts.one{grid-template-columns:minmax(0,1fr)}
+.opt{background:var(--soft);border-radius:20px;min-height:76px;padding:10px 14px;font-size:clamp(22px,4.6vw,32px);font-weight:800;border:4px solid transparent}
+.opt.sm{font-size:clamp(18px,3.6vw,24px)}
+.opt.right{background:#d8f5e6;border-color:var(--good)}
+.opt.wrong{background:#fde3e1;border-color:var(--bad);animation:shake .35s}
+.opt:disabled{cursor:default}
+@keyframes shake{25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}
+.fb{min-height:40px;margin-top:12px;font-size:20px;font-weight:700;text-align:center}
+.story{background:#fff7e0;border-radius:18px;padding:14px;font-size:clamp(20px,4vw,26px);line-height:1.5;margin-bottom:12px}
+.lane{display:flex;gap:6px;justify-content:center;flex-wrap:wrap}
+.lane span{min-width:64px;height:64px;border-radius:50%;background:var(--pool);color:#fff;display:grid;place-items:center;font-size:26px;font-weight:900;padding:0 8px}
+.lane span.q{background:var(--pink)}
+.tf{display:inline-grid;grid-template-columns:repeat(5,30px);gap:4px;padding:6px;border:3px solid var(--ink);border-radius:8px;margin:4px}
+.tf i{width:30px;height:30px;border:1px solid #b8ccd8;border-radius:4px;display:grid;place-items:center;font-style:normal}
+.tf i.f::after{content:"";width:22px;height:22px;border-radius:50%;background:var(--pink)}
+.tf i.g::after{content:"";width:22px;height:22px;border-radius:50%;background:var(--pool)}
+.blocks{display:flex;gap:10px;align-items:flex-end;flex-wrap:wrap;justify-content:center}
+.rod{width:18px;height:180px;background:repeating-linear-gradient(#ffc83d 0 16px,#c9951a 16px 18px);border-radius:3px}
+.cube{width:18px;height:16px;background:var(--pink);border-radius:3px;margin:2px}
+.cubes{display:flex;flex-wrap:wrap;width:44px;align-content:flex-end}
+.coin{border-radius:50%;display:inline-grid;place-items:center;font-weight:900;font-size:16px;color:#3d3d3d;box-shadow:inset 0 0 0 4px rgba(0,0,0,.12)}
+.coin.s{background:radial-gradient(#f4f6f8,#b9c2ca)}.coin.g{background:radial-gradient(#ffe38a,#d6a531)}
+.coin.c50{border-radius:0;clip-path:polygon(50% 0,75% 7%,93% 25%,100% 50%,93% 75%,75% 93%,50% 100%,25% 93%,7% 75%,0 50%,7% 25%,25% 7%)}
+.graph{display:grid;gap:6px;font-size:28px;text-align:left}
+.graph div{display:flex;align-items:center;gap:6px}.graph b{font-size:18px;width:110px}
+.grid{display:grid;gap:4px;margin:0 auto 12px;width:min(100%,380px)}
+.grid i{aspect-ratio:1;background:#cdeef8;border-radius:10px;display:grid;place-items:center;font-size:clamp(24px,6vw,36px);font-style:normal;font-weight:900;color:var(--deep)}
+.prog{display:flex;flex-wrap:wrap;gap:6px;min-height:56px;background:var(--soft);border-radius:16px;padding:8px;margin-bottom:10px;font-size:28px;align-items:center}
+.arrows{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.arrows button{min-height:72px;border-radius:18px;background:var(--pool);color:#fff;font-size:34px;font-weight:900}
+.row{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-top:12px}
+.timer{font-size:clamp(70px,18vw,140px);font-weight:900;color:var(--pink);text-align:center;line-height:1}
+.breath{width:140px;height:140px;border-radius:50%;background:#9fd3e6;margin:10px auto;transition:transform 4s ease-in-out}
+.breath.in{transform:scale(1.6)}
+.faces{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.faces button{background:var(--soft);border-radius:20px;min-height:100px;font-size:46px;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.faces small{font-size:17px;font-weight:800}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(100px,1fr));gap:10px}
+.cards button{background:var(--soft);border-radius:18px;min-height:100px;font-size:46px;display:flex;flex-direction:column;align-items:center;justify-content:center;border:4px solid transparent}
+.cards button small{font-size:15px;font-weight:800}
+.cards button.yes{border-color:var(--good);background:#d8f5e6}.cards button.nope{border-color:var(--bad);background:#fde3e1}
+.cards button.on{border-color:var(--pink)}
+.rh{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
+.rh span{background:var(--pool);color:#fff;border-radius:12px;padding:6px 12px;font-weight:900;font-size:22px}
+.rh span.ti{background:var(--pink)}.rh span.z{background:#9aa9b4}
+.celebrate{text-align:center}
+.celebrate .stars{font-size:clamp(44px,10vw,70px);letter-spacing:4px}
+.stk{display:grid;grid-template-columns:repeat(auto-fill,minmax(80px,1fr));gap:10px}
+.stk div{aspect-ratio:1;border-radius:20px;background:var(--soft);display:grid;place-items:center;font-size:44px}
+.stk div.lock{font-size:28px;color:#9ab;background:#eef3f6}
+.pip{width:100%;max-width:260px;display:block;margin:auto}
+.bounce{animation:bounce .6s}
+@keyframes bounce{40%{transform:translateY(-18px) rotate(-4deg)}70%{transform:translateY(0) rotate(3deg)}}
+.confetti{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:9}
+.confetti i{position:absolute;top:-20px;width:12px;height:18px;border-radius:3px;animation:fall 1.8s linear forwards}
+@keyframes fall{to{transform:translateY(110vh) rotate(720deg)}}
+input[type=text]{font:inherit;font-size:28px;padding:14px 18px;border-radius:18px;border:3px solid var(--pool);width:100%;max-width:420px;-webkit-user-select:text;user-select:text}
+.keypad{display:grid;grid-template-columns:repeat(3,72px);gap:10px;justify-content:center;margin-top:12px}
+.keypad button{height:64px;border-radius:16px;background:var(--soft);font-size:28px;font-weight:800}
+/* grown-ups */
+.pv{font-size:16px;line-height:1.5}
+.pv h2{font-size:28px;margin-bottom:6px}.pv h3{font-size:20px;margin:22px 0 8px;color:var(--deep)}
+.pv p{margin:6px 0}
+.kpis{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:10px}
+.kpis div{background:var(--soft);border-radius:16px;padding:12px}.kpis b{display:block;font-size:30px;color:var(--deep)}
+.fa{border-radius:16px;background:var(--soft);padding:12px;margin-bottom:10px}
+.fa header{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;font-weight:800}
+.tag{border-radius:999px;padding:2px 10px;font-size:14px;font-weight:800;color:#fff;white-space:nowrap}
+.bar{height:10px;border-radius:6px;background:#d3e3ea;margin:8px 0 4px;overflow:hidden}.bar i{display:block;height:100%;background:var(--pool)}
+table{border-collapse:collapse;width:100%;font-size:15px}th,td{text-align:left;padding:7px 6px;border-bottom:1px solid #dbe7ee;vertical-align:top}
+.scroll{overflow-x:auto}
+.set{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:8px 0}
+.set button,.sbtn{background:var(--soft);border-radius:14px;padding:10px 16px;font-weight:800;min-height:48px;font-size:16px}
+.set button.on{background:var(--pool);color:#fff}
+.note{font-size:14px;color:#557}
+textarea{width:100%;min-height:160px;font:14px/1.4 ui-monospace,monospace;border-radius:12px;border:2px solid #cde;padding:10px;-webkit-user-select:text;user-select:text}
+@media(max-width:480px){.top{gap:6px}.top .hi{font-size:20px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.pill{padding:6px 10px;font-size:16px}.ibtn{width:48px;height:48px;font-size:22px;border-radius:14px}.top .ibtn[data-go=home]{display:none}}
+@media(max-width:620px){.hero{grid-template-columns:minmax(0,1fr)}.hero .pip{max-width:170px}.worlds{grid-template-columns:repeat(2,minmax(0,1fr))}.opt{min-height:68px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div id="app"><p style="color:#fff;font-size:24px;text-align:center;margin-top:30vh">Loading Pip Academy…</p></div>
+<script>
+{
+/* ================= storage ================= */
+const KEY='pipacademy.v1';
+const DEF=()=>({name:'',created:Date.now(),stars:0,stickers:[],skills:{},days:{},streak:{last:'',n:0},plan:null,explain:{},moods:[],moves:0,predictions:{n:0,ok:0},settings:{voice:true,auto:true,rate:0.9,rounds:3}});
+let S;
+try{S=Object.assign(DEF(),JSON.parse(localStorage.getItem(KEY)||'{}'))}catch(e){S=DEF()}
+S.settings=Object.assign(DEF().settings,S.settings||{});
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const today=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const $=s=>document.querySelector(s);
+const app=$('#app');
+
+/* ================= helpers ================= */
+const R=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
+const P=a=>a[Math.floor(Math.random()*a.length)];
+const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const uniq=a=>[...new Set(a)];
+function mkq(q,correct,wrongs,extra={}){const w=uniq(wrongs.map(String)).filter(x=>x!==String(correct)).slice(0,extra.n?extra.n-1:3);const opts=shuf([String(correct),...w]);return Object.assign({q,opts,ans:opts.indexOf(String(correct))},extra)}
+function numq(q,c,extra={}){let w=[c+1,c-1,c+2,c-2,c+10,c-10].filter(x=>x>=0&&x!==c);w=shuf(w).slice(0,3);return mkq(q,c,w,extra)}
+
+/* ================= speech & sound ================= */
+let voice=null;
+function pickVoice(){try{const vs=speechSynthesis.getVoices();voice=vs.find(v=>/en-AU/i.test(v.lang)&&/karen|catherine|lee/i.test(v.name))||vs.find(v=>/en-AU/i.test(v.lang))||vs.find(v=>/en-GB/i.test(v.lang))||vs.find(v=>/^en/i.test(v.lang))||null}catch(e){}}
+try{pickVoice();speechSynthesis.onvoiceschanged=pickVoice}catch(e){}
+function say(t,after){if(!S.settings.voice||!t){after&&after();return}try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(String(t).replace(/_+/g,' blank ').replace(/\?{1}(?=\s|$)/g,'?'));if(voice)u.voice=voice;u.lang=voice?voice.lang:'en-AU';u.rate=S.settings.rate;u.pitch=1.1;if(after)u.onend=after;speechSynthesis.speak(u)}catch(e){after&&after()}}
+let AC=null;
+function ac(){try{if(!AC)AC=new (window.AudioContext||window.webkitAudioContext)();if(AC.state==='suspended')AC.resume()}catch(e){}return AC}
+function tone(f,t0,d,type='sine',v=.18){const c=ac();if(!c)return;const o=c.createOscillator(),g=c.createGain();o.type=type;o.frequency.value=f;g.gain.setValueAtTime(0,c.currentTime+t0);g.gain.linearRampToValueAtTime(v,c.currentTime+t0+.02);g.gain.exponentialRampToValueAtTime(.001,c.currentTime+t0+d);o.connect(g).connect(c.destination);o.start(c.currentTime+t0);o.stop(c.currentTime+t0+d+.05)}
+const sfx={good(){[523,659,784].forEach((f,i)=>tone(f,i*.09,.25,'triangle'))},bad(){tone(220,0,.25,'sine',.12)},tick(hi){tone(hi?1200:900,0,.08,'square',.08)},win(){[523,659,784,1047,784,1047].forEach((f,i)=>tone(f,i*.12,.3,'triangle'))}};
+function confetti(){const c=document.createElement('div');c.className='confetti';const cols=['#ff4f8b','#ffc83d','#0a7ea4','#21a366','#fff'];c.innerHTML=Array.from({length:60},()=>`<i style="left:${R(0,100)}vw;background:${P(cols)};animation-delay:${Math.random()*.6}s"></i>`).join('');document.body.appendChild(c);window.setTimeout(()=>c.remove(),2600)}
+
+/* ================= art ================= */
+const PIP=`<svg class="pip" viewBox="0 0 140 110" aria-label="Pip the platypus"><ellipse cx="70" cy="100" rx="48" ry="6" fill="rgba(0,0,0,.12)"/><ellipse cx="26" cy="70" rx="22" ry="11" fill="#5e3a20"/><path d="M14 66h24M14 74h24" stroke="#4a2d18" stroke-width="2"/><ellipse cx="64" cy="66" rx="34" ry="24" fill="#8a5a35"/><path d="M34 70 L40 84 L46 72 L52 86 L58 72 L64 87 L70 72 L76 86 L82 72 L88 84 L94 70 Z" fill="#ff7aa8"/><path d="M34 70 Q64 78 94 70" stroke="#ff4f8b" stroke-width="3" fill="none"/><ellipse cx="50" cy="90" rx="9" ry="4" fill="#2d2d3a"/><ellipse cx="80" cy="90" rx="9" ry="4" fill="#2d2d3a"/><circle cx="96" cy="46" r="19" fill="#8a5a35"/><ellipse cx="120" cy="52" rx="16" ry="8" fill="#2d2d3a"/><circle cx="101" cy="40" r="4.5" fill="#fff"/><circle cx="102" cy="40" r="2.5" fill="#111"/><circle cx="92" cy="54" r="4" fill="#ff9bb8" opacity=".8"/><path d="M84 30 l-8 -8 l2 12 z M84 30 l8 -9 l-1 12 z" fill="#ff4f8b"/><circle cx="84" cy="30" r="3" fill="#ffc83d"/></svg>`;
+const BEEP=`<svg viewBox="0 0 100 100" width="110" aria-label="Beep the robot"><line x1="50" y1="8" x2="50" y2="22" stroke="#14304a" stroke-width="4"/><circle cx="50" cy="8" r="6" fill="#ff4f8b"/><rect x="18" y="22" width="64" height="48" rx="14" fill="#9fd3e6" stroke="#14304a" stroke-width="4"/><circle cx="38" cy="44" r="8" fill="#fff"/><circle cx="62" cy="44" r="8" fill="#fff"/><circle cx="38" cy="44" r="4" fill="#14304a"/><circle cx="62" cy="44" r="4" fill="#14304a"/><rect x="36" y="58" width="28" height="5" rx="2.5" fill="#14304a"/><rect x="28" y="74" width="44" height="20" rx="8" fill="#ffc83d" stroke="#14304a" stroke-width="4"/></svg>`;
+
+/* ================= question banks ================= */
+// bank item: [level, question, correct, [wrong...], explanation?, visualHTML?]
+const B={};
+B.punct=[
+[1,'Which mark goes at the end?\n"I can swim"','.',['?','!'],'It is a telling sentence, so it ends with a full stop.'],
+[1,'Which mark goes at the end?\n"Can you swim"','?',['.','!'],'It asks something, so it needs a question mark.'],
+[1,'Which mark goes at the end?\n"Where is my tutu"','?',['.','!'],'It is a question.'],
+[1,'Which mark goes at the end?\n"The pool is blue"','.',['?','!'],'A telling sentence ends with a full stop.'],
+[2,'Which mark goes at the end?\n"Watch out"','!',['?','.'],'It shows strong feeling, so it gets an exclamation mark.'],
+[2,'Which mark goes at the end?\n"Hooray, we won"','!',['?','.'],'Excited words get an exclamation mark.'],
+[2,'Which mark goes at the end?\n"What time is ballet"','?',['!','.'],'It is asking, so it needs a question mark.'],
+[2,'Which mark goes at the end?\n"I ate my lunch"','.',['?','!'],'It tells us something.'],
+[3,'Which sentence is written correctly?','The dog ran fast.',['the dog ran fast.','The dog ran fast'],'It starts with a capital letter and ends with a full stop.'],
+[3,'Which sentence is written correctly?','Can we go to the beach?',['can we go to the beach?','Can we go to the beach.'],'Capital letter at the start, question mark at the end.'],
+[3,'Which sentence is written correctly?','I love ballet.',['i love ballet.','I love ballet'],'The word I is always a capital letter.'],
+[3,'Which sentence is written correctly?','My hat is red.',['my hat is red','My hat is red?'],'Capital at the start, full stop at the end.'],
+[4,'Which word needs a capital letter?\n"we went to brisbane"','brisbane',['went','to'],'Brisbane is the name of a place, so it needs a capital letter. We starts the sentence too!'],
+[4,'Which word needs a capital letter?\n"my friend mia likes cats"','mia',['friend','likes'],'Mia is a name. Names need capital letters.'],
+[4,'Which word needs a capital letter?\n"swimming is on monday"','monday',['swimming','is'],'Days of the week need capital letters.'],
+[4,'Which word needs a capital letter?\n"the koala lives in australia"','australia',['koala','lives'],'Australia is the name of a country.'],
+[5,'Which one uses commas correctly?','I packed goggles, a towel and a cap.',['I packed, goggles a towel and a cap.','I packed goggles a towel, and, a cap.'],'Commas separate things in a list.'],
+[5,'Which one uses commas correctly?','We saw dolphins, turtles and fish.',['We saw, dolphins turtles and fish.','We saw dolphins turtles, and fish,'],'Commas go between the things in a list.'],
+[5,'Which is correct?','"Come and dance," said Pip.',['Come and dance said Pip.','"Come and dance said Pip."'],'Speech marks go around the words someone says. That is Year 2 work!']];
+B.conj=[
+[1,'Pip has goggles ___ a swim cap.','and',['but','because'],'And joins two things together.'],
+[1,'I like apples ___ bananas.','and',['but','so'],'And adds more.'],
+[1,'Mia can hop ___ she can skip.','and',['because','but'],'And joins two ideas that go together.'],
+[2,'I wanted to swim ___ the pool was closed.','but',['and','so'],'But shows something different or unexpected.'],
+[2,'The cake looked yummy ___ it tasted funny.','but',['and','so'],'But shows a surprise.'],
+[2,'Leo likes ballet ___ he does not like tap.','but',['and','so'],'But shows a difference.'],
+[3,'I wore a hat ___ it was very sunny.','because',['but','or'],'Because tells us why.'],
+[3,'Pip went to bed early ___ she was tired.','because',['but','so'],'Because gives the reason.'],
+[3,'It was raining ___ we took an umbrella.','so',['because','but'],'So tells us what happened next as a result.'],
+[3,'Ava practised every day ___ she got better.','so',['but','or'],'So shows the result.'],
+[4,'You can have an apple ___ a banana.','or',['and','because'],'Or means you choose one.'],
+[4,'Put on sunscreen ___ you go outside.','before',['because','but'],'Before tells us when.'],
+[4,'We clapped ___ the dancers took a bow.','when',['but','or'],'When tells us the time something happened.'],
+[5,'Keep kicking ___ you reach the wall.','until',['because','or'],'Until means keep going up to that point.'],
+[5,'___ it rains, we will play inside.','If',['But','So'],'If tells us what will happen when something is true.'],
+[5,'Mia was nervous, ___ she danced beautifully.','but',['so','because'],'But shows a surprise: she was nervous and still danced well.']];
+B.sounds=[
+[1,'Which word rhymes with "pool"?','cool',['fish','swim'],'Pool and cool both end with "ool".'],
+[1,'Which word rhymes with "cat"?','hat',['cup','dog'],'Cat and hat end with "at".'],
+[1,'Which word rhymes with "fish"?','dish',['frog','fan'],'Fish and dish end with "ish".'],
+[1,'Which word rhymes with "bee"?','tree',['bus','bat'],'Bee and tree end with the same sound.'],
+[2,'Which word starts with the same sound as "sun"?','sock',['moon','fish'],'Sun and sock both start with "sss".'],
+[2,'Which word starts with the same sound as "ship"?','shell',['sock','chip'],'Ship and shell both start with "sh".'],
+[2,'Which word starts with the same sound as "chair"?','cheese',['shoe','car'],'Chair and cheese start with "ch".'],
+[2,'Which word ends with the same sound as "dog"?','frog',['dot','duck'],'Dog and frog end with "g".'],
+[3,'How many sounds in "ship"?\nsh - i - p','3',['4','2'],'Sh makes one sound, then i, then p. Three sounds!'],
+[3,'How many sounds in "frog"?','4',['3','5'],'f - r - o - g. Four sounds.'],
+[3,'How many sounds in "chop"?','3',['4','2'],'ch - o - p. Three sounds.'],
+[3,'How many sounds in "swim"?','4',['3','5'],'s - w - i - m. Four sounds.'],
+[4,'Change the "c" in "cat" to "h". What is the new word?','hat',['cap','hot'],'c-at becomes h-at.'],
+[4,'Change the "p" in "pig" to "d". What word?','dig',['dog','pin'],'p-ig becomes d-ig.'],
+[4,'Take the "s" off "slip". What word is left?','lip',['sip','slap'],'slip without s is lip.'],
+[4,'Change the "o" in "hop" to "i". What word?','hip',['hot','hat'],'h-o-p becomes h-i-p.'],
+[5,'How many syllables in "butterfly"? Clap it!','3',['2','4'],'but - ter - fly. Three claps.'],
+[5,'How many syllables in "ballerina"? Clap it!','4',['3','5'],'bal - le - ri - na. Four claps.'],
+[5,'How many syllables in "dolphin"?','2',['1','3'],'dol - phin. Two claps.'],
+[5,'How many syllables in "swimming"?','2',['3','1'],'swim - ming. Two claps.']];
+B.needs=[
+[1,'What do all plants need to grow?','Water and sunlight',['Toys and music','Shoes and hats'],'Plants need water, light and air.'],
+[1,'Which one is living?','🐸 frog',['🪨 rock','🧸 teddy'],'A frog grows, eats and breathes. It is alive.'],
+[1,'Which one is NOT living?','🚲 bike',['🌳 tree','🐶 dog'],'A bike does not grow or eat.'],
+[2,'What does a pet dog need every day?','Food, water and shelter',['Sunglasses','A phone'],'Animals need food, water and a safe home.'],
+[2,'Where does a platypus like Pip find food?','In a creek or river',['In a desert','In the snow'],'Platypuses dive in creeks for yabbies and bugs.'],
+[2,'Which animal has feathers?','🦜 parrot',['🐟 fish','🐨 koala'],'Birds have feathers.'],
+[3,'Why do koalas live in gum trees?','They eat gum leaves',['They like the noise','To hide from rain only'],'Gum trees give koalas food and a home.'],
+[3,'A plant kept in a dark cupboard will…','Go pale and droopy',['Grow faster','Turn into a flower'],'Plants need light to make food.'],
+[3,'What do fish use to swim?','Fins and tail',['Wings','Arms'],'Fins and a tail push fish through the water.'],
+[3,'Where would you find a frog near Brisbane?','Near a pond',['In a freezer','On a dry road'],'Frogs need wet places to live.'],
+[4,'Bees visit flowers to get…','Nectar for food',['Shade','Water to swim'],'Bees drink nectar and carry pollen.'],
+[4,'Why does a turtle have a shell?','To protect its body',['To keep warm in snow','To fly'],'A hard shell keeps the turtle safe.'],
+[4,'Which helps a duck swim?','Webbed feet',['Long fur','Sharp claws'],'Webbed feet push water like flippers. Pip has webbed feet too!'],
+[5,'Fish breathe underwater using…','Gills',['Lungs only','Their tail'],'Gills take oxygen from water.'],
+[5,'Which is a need, not a want, for a person?','Clean water',['A video game','Ice cream'],'We need water to live. The others are nice wants.'],
+[5,'Why do some birds fly north in winter?','To find food and warmth',['To go to school','Because they are lost'],'Animals move to places that meet their needs.']];
+B.changes=[
+[1,'What do we see in the sky at night?','The moon and stars',['A rainbow only','The sun shining'],'At night our side of Earth faces away from the sun.'],
+[1,'When is the sun high in the sky?','Middle of the day',['Midnight','Bedtime'],'At midday the sun is highest and strongest.'],
+[1,'What should you wear on a cold morning?','A jumper',['Swimmers only','Sunglasses only'],'Jumpers keep us warm.'],
+[2,'What is the weather like when a kite flies well?','Windy',['Still','Foggy'],'Wind pushes the kite up.'],
+[2,'Which happens every single day?','The sun rises',['It snows','We see a rainbow'],'The sun rises every morning. That is a daily pattern.'],
+[2,'Storm clouds and thunder are coming. At the pool you should…','Get out of the water',['Dive in deeper','Keep swimming'],'Lightning is dangerous near water.'],
+[3,'In Brisbane, summer is usually…','Hot and stormy',['Snowy','Freezing'],'Brisbane summers are hot, humid and stormy.'],
+[3,'Which season is best for swimming outdoors in Brisbane?','Summer',['Winter','None'],'Warm summer water is great for swimming.'],
+[3,'Why do we wear a hat at lunchtime?','The sun is strongest',['It is dark','It is snowing'],'The sun is highest in the middle of the day.'],
+[4,'In autumn, some trees…','Lose their leaves',['Grow snow','Turn into flowers'],'Leaves change colour and fall in autumn.'],
+[4,'Your shadow is shortest…','At midday',['At sunset','In the morning'],'When the sun is high, shadows are short.'],
+[4,'Which season comes after winter?','Spring',['Autumn','Summer'],'Summer, autumn, winter, spring, then summer again.'],
+[5,'Why is it dark at night?','Our side of Earth faces away from the sun',['The sun switches off','Clouds cover the sun'],'Earth spins. It is day on the side facing the sun.'],
+[5,'Puddles dry up on a sunny day because…','The sun heats the water and it goes into the air',['The ground drinks it all','Birds drink it'],'Water evaporates when it warms up.']];
+B.forces=[
+[1,'Opening a drawer is a…','Pull',['Push'],'You pull the drawer towards you.',null],
+[1,'Kicking a ball is a…','Push',['Pull'],'Your foot pushes the ball away.'],
+[1,'Shutting a door is a…','Push',['Pull'],'You push it away from you.'],
+[1,'Tug of war is a…','Pull',['Push'],'Both teams pull the rope.'],
+[2,'If you kick a ball harder, it goes…','Further and faster',['Slower','Nowhere'],'A bigger push makes a bigger movement.'],
+[2,'Squashing play dough changes its…','Shape',['Colour','Smell'],'A push can change an object’s shape.'],
+[2,'A gentle push on a swing makes it go…','A little way',['Really high','Backwards forever'],'Small push, small movement.'],
+[3,'When you swim, you push the water backwards so you move…','Forwards',['Backwards','Up into the sky'],'Push water back and it pushes you forward. Clever!'],
+[3,'To stop a rolling ball you…','Push against it',['Sing to it','Clap'],'A push in the other direction slows it down.'],
+[3,'A ball rolls down a steep ramp. It goes…','Faster',['Slower','Up'],'Steeper slopes make things speed up.'],
+[4,'To start a pirouette, a dancer pushes the floor with her…','Foot',['Hand','Nose'],'Pushing the floor starts the turn.'],
+[4,'Which changes direction: a ball hitting a wall?','It bounces back',['It goes through','It stops forever'],'The wall pushes the ball back.'],
+[4,'Stretching a rubber band is a…','Pull',['Push'],'Pulling stretches it longer.'],
+[5,'A magnet can pull a…','Paperclip',['Wooden block','Plastic cup'],'Magnets pull some metals like iron and steel.'],
+[5,'Why does a ball roll further on a smooth floor than on grass?','Grass slows it down more',['Grass is green','Floors are magic'],'Rough grass rubs against the ball and slows it.']];
+B.aiwise=[
+[1,'Which one can use AI?','A talking helper on a phone',['A pencil','A skipping rope'],'AI is computer software that can learn from lots of examples.'],
+[1,'If a computer tells you something strange or scary, you should…','Tell a grown-up',['Keep it secret','Believe it'],'Always tell a grown-up you trust.'],
+[1,'An algorithm is…','Steps in order to do a job',['A kind of dinosaur','A ballet shoe'],'A recipe is an algorithm too!'],
+[2,'Should you tell a chatbot your home address?','No',['Yes','Only if it asks nicely'],'Keep private things private, online and off.'],
+[2,'How does AI learn?','From lots of examples',['By eating','By sleeping'],'People give AI many examples so it can find patterns.'],
+[2,'Getting ready to swim. What comes FIRST?','Put on swimmers',['Jump in the pool','Dry off with a towel'],'Steps in the right order make an algorithm work.'],
+[3,'Can AI feel happy or sad like you?','No, it does not have feelings',['Yes, just like me','Only on weekends'],'AI can use feeling words, but it does not feel them.'],
+[3,'IF it is raining, THEN…','Take an umbrella',['Wear sunglasses','Go swimming at the beach'],'If-then rules help computers make choices.'],
+[3,'"Repeat 3 times: jump." How many jumps?','3',['1','6'],'Repeat means do it again and again. That is a loop.'],
+[4,'AI can make mistakes because…','It only knows what it learned',['It is always tired','It is a person'],'If it learned from wrong examples, it gives wrong answers.'],
+[4,'Who decides what a robot should do?','People who write its instructions',['The robot’s mum','Nobody'],'People design and program computers.'],
+[4,'A robot vacuum knows where the walls are by using…','Sensors',['Magic','Smell'],'Sensors help machines notice the world around them.'],
+[5,'"Repeat 4 times: plié, relevé." How many moves altogether?','8',['4','6'],'2 moves, 4 times: 2, 4, 6, 8.'],
+[5,'Which is the BEST question to check if something an AI says is true?','Ask a grown-up or check a book',['Ask the same AI again','Guess'],'Good thinkers check answers in more than one place.']];
+B.team=[
+[1,'Your friend falls over at sport. What could you do?','Help them up and ask if they are OK',['Laugh','Keep running'],'Kind team players help each other.'],
+[1,'Before you eat, you should…','Wash your hands',['Do a cartwheel','Touch the dog'],'Washing hands gets rid of germs.'],
+[1,'Which food gives you energy for sport?','A banana',['Lollies only','Fizzy drink'],'Fruit is great fuel for moving bodies.'],
+[2,'Your team lost the game. What is a good thing to say?','Good game!',['That was unfair!','I quit'],'Being a good sport matters more than winning.'],
+[2,'Why do we warm up before sport or ballet?','To get our muscles ready',['To get sleepy','To make it rain'],'Warm muscles stretch and move safely.'],
+[2,'To catch a ball, you should…','Watch the ball and use soft hands',['Close your eyes','Look at the sky'],'Eyes on the ball, soft hands, pull it in.'],
+[3,'How long should you wash your hands?','About 20 seconds',['1 second','1 hour'],'Sing Happy Birthday twice!'],
+[3,'Someone is left out at lunch. What can you do?','Invite them to play',['Ignore them','Tell them to go away'],'Including others is kind.'],
+[3,'You feel angry because you lost. What helps?','Take slow deep breaths',['Throw the ball','Shout at people'],'Breathing helps big feelings calm down.'],
+[4,'Why do we drink water during sport?','Our body loses water when we sweat',['Water is a toy','To get heavier'],'Sweating uses up water, so we refill.'],
+[4,'Which is a fair way to choose who goes first?','Take turns or flip a coin',['The loudest person goes','The tallest person goes'],'Fair means everyone has a chance.'],
+[5,'Your body needs sleep because…','It helps you grow and learn',['It is boring','It stops you eating'],'Kids need about 10 to 12 hours of sleep.'],
+[5,'A friend says "I can’t do it!" What could you say?','"Keep trying, you are getting better!"',['"You are bad at it."','"Give up."'],'Encouraging words help people keep going.']];
+B.safety=[
+[1,'Who should be watching when you swim?','A grown-up',['Nobody','A seagull'],'Always swim with a grown-up watching.'],
+[1,'Around the pool you should…','Walk',['Run','Push friends'],'Wet tiles are slippery.'],
+[1,'At the beach, where should you swim?','Between the red and yellow flags',['Anywhere you like','Near the rocks'],'Lifesavers watch the area between the flags.'],
+[2,'If you get into trouble in the water you should…','Stay calm, float and raise one arm',['Splash and scream underwater','Swim out further'],'Float, wave one arm and wait for help.'],
+[2,'Before jumping into water, check…','How deep it is',['What colour it is','If it is Tuesday'],'Never jump into water you have not checked.'],
+[2,'Slip, slop, slap. What do you SLOP on?','Sunscreen',['A hat','A shirt'],'Slip on a shirt, slop on sunscreen, slap on a hat.'],
+[3,'Seek… what?','Shade',['Shells','Sharks'],'Find shade when the sun is strong.'],
+[3,'Slide on…','Sunglasses',['A slide','Socks'],'Sunglasses protect your eyes.'],
+[3,'A red flag on its own at the beach means…','No swimming today',['Swim here','Free ice cream'],'The beach is closed for swimming.'],
+[4,'Why should you never swim alone?','Someone needs to be able to help you',['It is boring','Fish get lonely'],'A buddy or grown-up can get help fast.'],
+[4,'You see a friend in trouble in deep water. What should you do?','Shout for a grown-up and throw something that floats',['Jump in yourself','Walk away'],'Reach or throw, do not go.'],
+[5,'Why do lifesavers wear red and yellow?','So people can see them easily',['It is a team colour only','To scare sharks'],'Bright colours stand out.'],
+[5,'A rip current looks like…','A calm, dark gap between waves',['A rainbow in the water','Lots of white sand'],'Rips can look calm. Always swim between the flags.']];
+B.strokes=[
+[1,'Blowing bubbles in the water helps you…','Breathe out underwater',['Make soap','Swim faster backwards'],'Breathe out under water, breathe in above.'],
+[1,'In backstroke you swim on your…','Back',['Tummy','Side only'],'Back-stroke: face to the sky.'],
+[2,'Freestyle arms go…','One after the other, over the water',['Both together like a frog','Not at all'],'Freestyle arms take turns.'],
+[2,'Breaststroke legs kick like a…','Frog',['Fish','Bird'],'Bend, out, and squeeze together like a frog.'],
+[2,'Streamline means…','Arms stretched straight above your head',['Curled in a ball','Arms by your sides'],'Streamline is the fastest shape in the water.'],
+[3,'Butterfly arms move…','Both arms together',['One at a time','Only one arm'],'Both arms sweep together, like wings.'],
+[3,'Where should your face be in freestyle?','In the water, turning to the side to breathe',['Always up out of water','Looking backwards'],'Turn your head to the side to take a breath.'],
+[3,'Flutter kick means legs that are…','Long and kicking fast from the hips',['Bent like a frog','Totally still'],'Straight-ish legs, small fast kicks.'],
+[4,'Which stroke is usually the fastest?','Freestyle',['Breaststroke','Dog paddle'],'Freestyle is the fastest stroke.'],
+[4,'A tumble turn is used at the…','Wall',['Start','Car park'],'Swimmers flip at the wall to change direction.'],
+[5,'In a medley race, swimmers do butterfly, backstroke, breaststroke, then…','Freestyle',['Dog paddle','Side stroke'],'That is the order in an individual medley.'],
+[5,'Swimmers breathe every 3 strokes so they…','Breathe on both sides',['Never breathe','Go slower'],'Breathing both sides keeps the stroke even.']];
+B.bwords=[
+[1,'Plié means…','Bend your knees',['Jump high','Spin around'],'Plié: bend. Try one now!'],
+[1,'Relevé means…','Rise up on your toes',['Lie down','Bend'],'Relevé: rise up tall.'],
+[2,'Sauté means…','Jump',['Bow','Walk'],'Sauté: a little jump with pointed toes.'],
+[2,'Pirouette means…','Turn on one leg',['Clap','Sit'],'Pirouette: spin around on one leg.'],
+[2,'Révérence is a…','Bow or curtsy at the end',['Fast run','Song'],'We thank the teacher and audience.'],
+[3,'Arabesque means…','Balance on one leg with the other stretched behind',['Lie on your back','Hop forward'],'Arabesque: long and balanced.'],
+[3,'Port de bras means…','Moving your arms gracefully',['Moving your feet only','Jumping in a circle'],'Port de bras: carriage of the arms.'],
+[3,'Jeté means…','A leap from one foot to the other',['A bow','A bend'],'Jeté: throw your leg and leap!'],
+[4,'Chassé means…','A chasing, sliding step',['A spin','A sleep'],'One foot chases the other.'],
+[4,'Which language do ballet words come from?','French',['Spanish','Japanese'],'Ballet words are French.'],
+[4,'In first position your heels are…','Together, toes turned out',['Far apart','Crossed'],'Heels together, toes pointing out.'],
+[5,'A dancer’s barre is…','A rail to hold while warming up',['A chocolate','A shoe'],'Dancers warm up holding the barre.'],
+[5,'Why do dancers "spot" in a pirouette?','So they do not get dizzy',['To find their friends','To look at the floor'],'Keep your eyes on one spot and whip your head around.']];
+
+/* ================= generators ================= */
+const recent={};
+function bankGen(id){return lvl=>{const bank=B[id];const r=recent[id]||(recent[id]=[]);let pool=bank.filter(b=>b[0]<=lvl&&b[0]>=lvl-1&&!r.includes(b[1]));if(pool.length<2)pool=bank.filter(b=>b[0]<=lvl&&!r.includes(b[1]));if(!pool.length){r.length=0;pool=bank.filter(b=>b[0]<=lvl)}const b=P(pool);r.push(b[1]);if(r.length>6)r.shift();return mkq(b[1],b[2],b[3],{why:b[4],sm:String(b[2]).length>12||b[3].some(x=>x.length>12),n:b[3].length+1})}}
+
+function gSkip(l){let step,start,back=false;
+ if(l<=1){step=10;start=0}else if(l==2){step=P([5,10]);start=0}else if(l==3){step=P([2,5,10]);start=step*R(0,6)}
+ else if(l==4){step=P([2,5,10]);if(Math.random()<.5){back=true;start=step*R(6,11)}else{start=step==10?R(1,9)+10*R(0,3):step*R(2,10)}}
+ else{step=P([3,4,10,5]);back=Math.random()<.4;start=back?step*R(7,12):(step==10?R(11,60):step*R(1,8))}
+ const seq=Array.from({length:6},(_,i)=>start+(back?-1:1)*step*i);const mi=R(2,5);const c=seq[mi];
+ const vis=`<div class="lane">${seq.map((n,i)=>`<span class="${i==mi?'q':''}">${i==mi?'?':n}</span>`).join('')}</div>`;
+ const q=mkq(`Pip swims laps, counting ${back?'back ':''}by ${step}s. Which number is missing?`,c,shuf([c+1,c-1,c+step,c-step,c+2].filter(x=>x>=0)),{vis,say:`Pip swims laps, counting ${back?'back ':''}by ${step}s. ${seq.map((n,i)=>i==mi?'blank':n).join(', ')}. Which number is missing?`});
+ q.explain=['I added '+step+' each time','I counted on my fingers','I looked at the pattern','I just knew it'];return q}
+function tenFrames(a,b){const cells=(n,cls,off)=>Array.from({length:10},(_,i)=>{const k=i+off;return k<n?cls(k):''});let html='';const tot=a+b;for(let f=0;f<Math.ceil(Math.max(tot,1)/10);f++){html+='<div class="tf">'+Array.from({length:10},(_,i)=>{const k=f*10+i;return `<i class="${k<a?'f':k<tot?'g':''}"></i>`}).join('')+'</div>'}return html}
+const THINGS=['shells','fish','stars','tutus','goggles','flowers','balls'];
+function gAdd(l){let q,vis='',c,expl=['I counted on','I made a ten','I used a double','I just knew it'];
+ if(l<=1){const a=R(1,5),b=R(1,5);c=a+b;vis=tenFrames(a,b);q=`${a} + ${b} = ?`}
+ else if(l==2){if(Math.random()<.5){const a=R(2,7),b=R(1,10-a);c=a+b;vis=tenFrames(a,b);q=`${a} + ${b} = ?`}else{const a=R(5,10),b=R(1,a-1);c=a-b;q=`${a} − ${b} = ?`;vis=tenFrames(c,0).replace(/class="tf"/,'class="tf"')+''}}
+ else if(l==3){const t=P(THINGS);if(Math.random()<.6){const a=R(6,9),b=R(3,9);c=a+b;vis=tenFrames(a,b);q=Math.random()<.5?`${a} + ${b} = ?`:`Pip has ${a} ${t}. She finds ${b} more. How many now?`}else{const a=R(11,19),b=R(2,9);c=a-b;q=Math.random()<.5?`${a} − ${b} = ?`:`There are ${a} ${t}. ${b} float away. How many are left?`;expl=['I counted back','I took away to 10 first','I thought of adding','I just knew it']}}
+ else if(l==4){const a=R(3,12),c2=R(a+2,20);c=c2-a;if(Math.random()<.5){q=`${a} + ? = ${c2}`}else{q=`${c2} − ? = ${a}`}expl=['I counted on','I used a part-part-whole','I thought of subtracting','I just knew it']}
+ else{const a=R(2,8)*10+R(1,9),t=R(1,4)*10;if(Math.random()<.5){c=a+t;q=`${a} + ${t} = ?`}else{c=a-Math.min(t,Math.floor(a/10)*10);q=`${a} − ${Math.min(t,Math.floor(a/10)*10)} = ?`}expl=['I changed the tens','I counted by 10s','I used blocks in my head','I just knew it']}
+ const o=numq(q,c,{vis,say:q.replace('−',' take away ').replace('+',' plus ').replace('= ?','equals what?').replace('?','what')});o.explain=expl;return o}
+function blocks(n){const t=Math.floor(n/10),o=n%10;return `<div class="blocks">${'<div class="rod"></div>'.repeat(t)}<div class="cubes">${'<div class="cube"></div>'.repeat(o)}</div></div>`}
+function gPlace(l){const r=Math.random();
+ if(l<=3){const n=l==1?R(11,50):l==2?R(21,99):R(60,120);if(r<.55||n>99&&r<.8){return numq('How many blocks? (Each yellow rod is 10.)',n,{vis:blocks(n),say:'How many blocks? Each yellow rod is ten.'})}const t=Math.floor(n/10),o=n%10;return mkq(`What number is ${t} tens and ${o} ones?`,n,[o*10+t,n+10,n-1].filter(x=>x>0&&x!==n))}
+ if(l==4){if(r<.5){const a=R(20,120);let b=R(20,120);if(b==a)b++;const c=Math.max(a,b);return mkq('Which number is bigger?',c,[Math.min(a,b)],{n:2})}const xs=shuf([R(10,40),R(41,80),R(81,120)]);return mkq(`Which is the smallest?\n${xs.join('   ')}`,Math.min(...xs),xs.filter(x=>x!==Math.min(...xs)),{n:3})}
+ if(r<.5){const n=R(15,110),up=Math.random()<.5;return numq(`What is 10 ${up?'more':'less'} than ${n}?`,up?n+10:n-10)}const t=R(2,8),o=R(11,19);return mkq(`${t} tens and ${o} ones is the same as…`,t*10+o,[t*10+o-10,t*10+o+10,t+o].filter(x=>x>0),{why:`${o} ones is 1 ten and ${o-10} ones. So it is ${t+1} tens and ${o-10} ones: ${t*10+o}.`})}
+const ITEMS=['🐟','🐚','⭐','🍓','🧁','🌸'];
+function gShare(l){const e=P(ITEMS);let n,k,q,c,rem=false;
+ if(l<=1){k=2;n=2*R(2,5)}else if(l==2){k=P([2,3]);n=k*R(2,5)}else if(l==3){k=P([2,3,4,5]);n=k*R(2,5)}else if(l==4){k=P([3,4,5]);n=k*R(3,6)}else{k=P([2,3,4]);n=k*R(2,5)+R(1,k-1);rem=true}
+ if(!rem&&Math.random()<.35&&l>=3){q=`How many groups of ${k} can you make from ${n}?`;c=n/k}else if(rem){q=`Share ${n} ${e} fairly between ${k} friends. How many are left over?`;c=n%k}else{q=`Share ${n} ${e} fairly between ${k} friends. How many each?`;c=n/k}
+ const o=numq(q,c,{vis:`<div style="max-width:420px;text-align:center">${e.repeat(n)}</div>`});o.explain=['I shared them out one by one','I counted in groups','I used a double','I just knew it'];return o}
+const COINS={5:['s',34,'5c'],10:['s',44,'10c'],20:['s',54,'20c'],50:['s',58,'50c'],100:['g',48,'$1'],200:['g',40,'$2']};
+const coin=v=>{const[c,s,t]=COINS[v];return `<span class="coin ${c} ${v==50?'c50':''}" style="width:${s+14}px;height:${s+14}px">${t}</span>`};
+const money=v=>v>=100?'$'+(v/100):v+'c';
+function gCoins(l){const vals=[5,10,20,50,100,200];
+ if(l<=1){const v=P(vals);return mkq('Which coin is '+money(v)+'?',coin(v),shuf(vals.filter(x=>x!==v)).slice(0,2).map(coin),{html:true,n:3,say:'Which coin is '+(v>=100?v/100+' dollar'+(v>100?'s':''):v+' cents')+'?'})}
+ if(l==2){const[a,b]=shuf(vals).slice(0,2);return mkq('Which coin is worth more?',coin(Math.max(a,b)),[coin(Math.min(a,b))],{html:true,n:2,why:'The $2 coin is small but worth the most!'})}
+ const k=l==3?2:3,cs=Array.from({length:k},()=>P(l==3?[5,10,20,50]:[5,10,20,50,100]));const tot=cs.reduce((a,b)=>a+b,0);
+ if(l==5&&Math.random()<.5){const price=P([20,30,40,60,70,80]),have=price<50?50:100;return mkq(`You have ${money(have)}. An ice block costs ${price}c. How much change?`,money(have-price),[money(have-price+10),money(have-price-10>0?have-price-10:5),money(price)])}
+ return mkq('How much money altogether?',money(tot),[money(tot+5),money(tot+10),money(Math.max(5,tot-10))],{vis:cs.map(coin).join('')})}
+const CATS=[['🏊 Swim',''],['🩰 Ballet',''],['⚽ Soccer',''],['🏀 Basketball','']];
+function gData(l){const cats=shuf(CATS).slice(0,l<=2?3:4).map(c=>[c[0],R(1,l<=2?6:9)]);if(new Set(cats.map(c=>c[1])).size<cats.length)cats.forEach((c,i)=>c[1]=i+R(2,3)+i*1);
+ const vis=`<div class="graph">${cats.map(c=>`<div><b>${c[0]}</b>${'🙂'.repeat(c[1])}</div>`).join('')}</div>`;const intro='Each 🙂 is one child. ';
+ const t=Math.random();if(l<=2||t<.3){const c=P(cats);return numq(`${intro}How many children chose ${c[0].slice(2)}?`,c[1],{vis})}
+ if(l==3||t<.6){const top=cats.reduce((a,b)=>b[1]>a[1]?b:a);return mkq(`${intro}Which is the most popular?`,top[0],cats.filter(c=>c!==top).map(c=>c[0]),{vis,n:cats.length})}
+ const[a,b]=shuf(cats);const big=a[1]>=b[1]?a:b,small=big===a?b:a;if(l==4)return numq(`${intro}How many more chose ${big[0].slice(2)} than ${small[0].slice(2)}?`,big[1]-small[1],{vis});
+ return numq(`${intro}How many children were asked altogether?`,cats.reduce((s,c)=>s+c[1],0),{vis})}
+const DAYS=['Monday','Tuesday','Wednesday','Thursday','Friday','Saturday','Sunday'],MONTHS=['January','February','March','April','May','June','July','August','September','October','November','December'];
+function clockSVG(h,m){const ha=((h%12)+m/60)*30,ma=m*6;const hand=(a,len,w,c)=>`<line x1="60" y1="60" x2="${60+len*Math.sin(a*Math.PI/180)}" y2="${60-len*Math.cos(a*Math.PI/180)}" stroke="${c}" stroke-width="${w}" stroke-linecap="round"/>`;return `<svg viewBox="0 0 120 120" width="170"><circle cx="60" cy="60" r="56" fill="#fff" stroke="#14304a" stroke-width="4"/>${Array.from({length:12},(_,i)=>{const a=(i+1)*30*Math.PI/180;return `<text x="${60+43*Math.sin(a)}" y="${66-43*Math.cos(a)}" font-size="14" font-weight="800" text-anchor="middle" fill="#14304a">${i+1}</text>`}).join('')}${hand(ha,28,6,'#ff4f8b')}${hand(ma,42,4,'#0a7ea4')}<circle cx="60" cy="60" r="4" fill="#14304a"/></svg>`}
+function gTime(l){const r=Math.random();
+ if(l<=1){const d=R(0,5);return r<.5?mkq(`What day comes after ${DAYS[d]}?`,DAYS[d+1],[DAYS[(d+2)%7],DAYS[(d+6)%7]]):mkq('Which takes longer?','A swimming lesson',['Brushing your teeth','Clapping once'],{sm:true})}
+ if(l==2){const d=R(1,6);return r<.5?mkq(`What day comes before ${DAYS[d]}?`,DAYS[d-1],[DAYS[(d+1)%7],DAYS[(d+5)%7]]):mkq('How many days are in a week?','7',['5','10','12'])}
+ if(l==3){const m=R(0,10);return r<.4?mkq(`What month comes after ${MONTHS[m]}?`,MONTHS[m+1],[MONTHS[(m+2)%12],MONTHS[(m+11)%12]]):r<.7?mkq('Which is the longest?','A year',['A week','A day','An hour'],{sm:true}):mkq('How many months in a year?','12',['7','10','30'])}
+ const h=R(1,12),half=l==5?P([0,30,15]):P([0,30]);const lbl=(hh,mm)=>mm==0?`${hh} o'clock`:mm==30?`half past ${hh}`:`quarter past ${hh}`;
+ return mkq('What time does the clock show?',lbl(h,half),[lbl(h%12+1,half),lbl(h,half==0?30:0),lbl((h+10)%12+1,half)],{vis:clockSVG(h,half),sm:true,why:'The short pink hand shows the hour. The long blue hand shows the minutes. Year 2 stretch!'})}
+const PAT=['🩰','⭐','🐚','🐬','🌸','💧','🎀'];
+function gPattern(l){const[a,b,c]=shuf(PAT);let unit;
+ if(l<=1)unit=[a,b];else if(l==2)unit=P([[a,a,b],[a,b,b]]);else if(l==3)unit=[a,b,c];else if(l==4)unit=P([[a,b,b,c],[a,a,b,c]]);
+ else{const s=P([1,2,3]),d=P([2,3,5]);const seq=Array.from({length:5},(_,i)=>s+d*i);return numq(`Growing pattern! What comes next?\n${seq.slice(0,4).join(', ')}, ?`,seq[4],{why:`It grows by ${d} each time.`})}
+ const len=unit.length*2+R(1,unit.length);const seq=Array.from({length:len},(_,i)=>unit[i%unit.length]);
+ if(l==4&&Math.random()<.5){const u=unit.join('');return mkq('What part keeps repeating?',u,[unit.slice(0,-1).join(''),unit.concat(unit[0]).join(''),unit.slice().reverse().join('')],{vis:seq.join(' '),why:'Find where the pattern starts again.'})}
+ return mkq('What comes next in the pattern?',unit[len%unit.length],PAT.filter(x=>x!==unit[len%unit.length]).slice(0,2).concat(unit.filter(x=>x!==unit[len%unit.length])),{vis:seq.join(' ')+' ❓',n:3})}
+const WORDS={1:['cat','dog','sun','pig','hop','net','bus','fin','jam','cup','red','log','map','sit'],2:['ship','chip','thin','duck','frog','swim','clap','stop','flag','shell','bath','much','crab','plum'],3:['rain','feet','boat','cake','kite','bone','tune','play','seed','coat','snail','tree','wave','sheep'],4:['night','cloud','splash','storm','shark','bird','turn','spoon','chair','sport','dance','smile','float','stretch'],5:['ballet','dolphin','rabbit','sunset','rocket','garden','picnic','pencil','swimming','music','sandwich','teacher','butterfly','helmet']};
+const RULES=[[/ee/,'ea'],[/ea/,'ee'],[/ai/,'ay'],[/ay/,'ai'],[/oa/,'ow'],[/a(.)e$/,'ai$1'],[/i(.)e$/,'igh$1'],[/o(.)e$/,'oa$1'],[/igh/,'ite'],[/sh/,'s'],[/ch/,'sh'],[/th/,'f'],[/ck/,'k'],[/(.)\1/,'$1'],[/ou/,'ow'],[/ar/,'a'],[/ir/,'ur'],[/ur/,'er'],[/or/,'aw'],[/oo/,'u'],[/c/,'k'],[/e/,'i'],[/i/,'e'],[/u/,'o'],[/a/,'u'],[/o/,'a'],[/ce$/,'se'],[/y$/,'ee'],[/le$/,'el'],[/er$/,'a']];
+function misspell(w){const out=[];for(const[re,rep] of shuf(RULES)){const x=w.replace(re,rep);if(x!==w&&!out.includes(x))out.push(x);if(out.length>=3)break}return out}
+function gPhonics(l){const w=P(WORDS[Math.max(1,Math.min(5,l))]);return mkq('Listen to Pip. Which word did she say?',w,misspell(w),{say:'Spell the word: '+w+'. '+w,word:w,why:'The word is spelled '+w.split('').join(' ')})}
+const SIGHT={1:['the','was','said','you','they','are','of','to','he','she'],2:['have','like','come','some','were','there','what','when','one','do'],3:['because','friend','could','would','where','people','who','once','your','after'],4:['their','thought','again','laugh','school','every','many','any','should','about'],5:['beautiful','different','through','brought','enough','favourite','busy','water','father','great']};
+function gSight(l){const lv=Math.max(1,Math.min(5,l));const w=P(SIGHT[lv]);const others=shuf(SIGHT[lv].filter(x=>x!==w)).slice(0,2);return mkq('Find the word Pip says.',w,[...others,misspell(w)[0]||w+'e'],{say:'Find the word: '+w,word:w})}
+const STORIES=[
+[1,'Mia put on her goggles and swimming cap. She grabbed her towel and ran to the car.','Where is Mia going?','To the pool',['To bed','To the library'],1],
+[1,'Leo’s lip wobbled. He looked at his broken sandcastle and wiped his eyes.','How does Leo feel?','Sad',['Excited','Sleepy'],0],
+[1,'Noah yawned. His eyes kept closing while Mum read the story.','How does Noah feel?','Sleepy',['Angry','Hungry'],0],
+[2,'The sky went dark. Everyone at the park grabbed their things and ran under the shelter. Drip, drip, drip!','What is happening?','It is starting to rain',['It is lunch time','It is night time'],2],
+[2,'Ava stood on her tiptoes in pink shoes. The music started and she spun around and around. The crowd clapped.','Where is Ava?','On stage at a dance show',['At the beach','At the doctor'],0],
+[2,'Zara’s kite flew high. It tugged on the string and her hair blew across her face.','What is the weather like?','Windy',['Snowy','Very still'],1],
+[3,'Ben looked at the empty bowl and then at the dog. The dog licked its lips.','What happened to the food?','The dog ate it',['Ben ate it','It flew away'],1],
+[3,'Grace held her ribbon up high. "I did it! I swam the whole length!" she shouted.','How does Grace feel?','Proud',['Scared','Bored'],1],
+[3,'The leaves were orange and brown. They crunched under Ella’s boots.','What season is it?','Autumn',['Summer','Spring'],0],
+[4,'Lily whispered and tiptoed past the bedroom door. Her baby brother was asleep.','Why is Lily whispering?','So she does not wake the baby',['She lost her voice','She is playing hide and seek'],1],
+[4,'Sam put on a long shirt, a hat and sunscreen before going to the beach.','Why did Sam do this?','To protect his skin from the sun',['Because it was cold','To go to sleep'],0],
+[4,'Dad opened the oven. A sweet smell filled the kitchen. "Who wants one?" he asked, holding a tray.','What did Dad make?','Something sweet, like biscuits',['A salad','A sandwich'],1],
+[5,'Tom said the cake was "delicious", but he left most of it on his plate and pushed it away.','What does Tom really think?','He does not like it much',['It is his favourite','He wants more'],0],
+[5,'The bird’s nest was empty. Small pieces of eggshell lay on the ground below.','What happened?','The eggs hatched',['The nest was new','It snowed'],1],
+[5,'Ruby checked the clock again and again. She tapped her feet and looked out the window for Grandma’s car.','How is Ruby feeling?','Excited and impatient',['Bored and sleepy','Sad and lonely'],0]];
+function gInfer(l){const pool=STORIES.filter(s=>s[0]<=l&&s[0]>=l-1);const r=recent.infer||(recent.infer=[]);let p=pool.filter(s=>!r.includes(s[1]));if(!p.length){r.length=0;p=pool}const s=P(p);r.push(s[1]);if(r.length>5)r.shift();
+ const sents=s[1].match(/[^.!?]+[.!?]+"?/g).map(x=>x.trim());
+ const q=mkq(s[2],s[3],s[4],{story:s[1],say:s[1]+' '+s[2],sm:true,n:3});q.clue={q:'Which clue helped you?',opts:sents,ans:Math.min(s[5],sents.length-1)};return q}
+
+/* ================= skills ================= */
+const SK={
+ skip:{t:'Skip-count swim',sub:'Maths',ac:'AC9M1A01 · AC9M1N03',ic:'🏊‍♀️',st:2,gen:gSkip},
+ add:{t:'Add & take away',sub:'Maths',ac:'AC9M1N04',ic:'➕',st:3,gen:gAdd},
+ place:{t:'Tens & ones',sub:'Maths',ac:'AC9M1N01 · AC9M1N02',ic:'🔟',st:3,gen:gPlace},
+ share:{t:'Fair shares',sub:'Maths',ac:'AC9M1N06',ic:'🧁',st:2,gen:gShare},
+ coins:{t:'Coin shop',sub:'Maths',ac:'AC9M1N05',ic:'🪙',st:2,gen:gCoins},
+ data:{t:'Picture graphs',sub:'Maths',ac:'AC9M1ST02',ic:'📊',st:3,gen:gData},
+ time:{t:'Days & time',sub:'Maths',ac:'AC9M1M03 (clocks: Year 2 stretch)',ic:'🕒',st:2,gen:gTime},
+ pattern:{t:'Pattern parade',sub:'Maths',ac:'AC9M1A02',ic:'🔁',st:2,gen:gPattern},
+ phonics:{t:'Spell it',sub:'English',ac:'AC9E1LY11 · AC9E1LY13',ic:'🔤',st:3,gen:gPhonics},
+ sounds:{t:'Sound detective',sub:'English',ac:'AC9E1LY09 · AC9E1LY10 · AC9E1LA04',ic:'👂',st:3,gen:bankGen('sounds')},
+ sight:{t:'Tricky words',sub:'English',ac:'AC9E1LY14',ic:'👀',st:3,gen:gSight},
+ punct:{t:'Punctuation pals',sub:'English',ac:'AC9E1LA10',ic:'❗',st:2,gen:bankGen('punct')},
+ conj:{t:'Joining words',sub:'English',ac:'Year 2 stretch: joining ideas (and, but, because, so)',ic:'🔗',st:2,gen:bankGen('conj')},
+ infer:{t:'Story clues',sub:'English',ac:'AC9E1LY05',ic:'🔎',st:3,gen:gInfer},
+ needs:{t:'Living things',sub:'Science',ac:'AC9S1U01',ic:'🌱',st:2,gen:bankGen('needs')},
+ changes:{t:'Weather & seasons',sub:'Science',ac:'AC9S1U02',ic:'⛅',st:2,gen:bankGen('changes')},
+ forces:{t:'Push & pull',sub:'Science',ac:'AC9S1U03',ic:'🛝',st:2,gen:bankGen('forces')},
+ sink:{t:'Sink or float?',sub:'Science',ac:'AC9S1I01 · AC9S1I05 (predict, then compare)',ic:'🛟',st:2,custom:'sink'},
+ code:{t:'Code Pip home',sub:'AI & coding',ac:'Digital Technologies F–2: algorithms · AC9M1SP02',ic:'🧭',st:2,custom:'code'},
+ teach:{t:'Teach the robot',sub:'AI & coding',ac:'Digital Technologies F–2: data & patterns',ic:'🤖',st:2,custom:'teach'},
+ aiwise:{t:'AI smart & safe',sub:'AI & coding',ac:'Digital Technologies F–2 · online safety',ic:'💡',st:2,gen:bankGen('aiwise')},
+ move:{t:'Move & groove',sub:'Sport & health',ac:'HPE F–2: fundamental movement skills',ic:'🤸‍♀️',st:2,custom:'move'},
+ feel:{t:'Feelings check-in',sub:'Sport & health',ac:'HPE F–2: personal & social health',ic:'💗',st:2,custom:'feel'},
+ team:{t:'Team player',sub:'Sport & health',ac:'HPE F–2: health, safety, fair play',ic:'🏅',st:2,gen:bankGen('team')},
+ safety:{t:'Water safety',sub:'Swimming',ac:'HPE F–2: safety in water and sun',ic:'🛟',st:2,gen:bankGen('safety')},
+ strokes:{t:'Swim strokes',sub:'Swimming',ac:'HPE F–2: movement knowledge',ic:'🏊‍♀️',st:2,gen:bankGen('strokes')},
+ bwords:{t:'Ballet words',sub:'Ballet',ac:'The Arts: Dance F–2',ic:'🩰',st:2,gen:bankGen('bwords')},
+ rhythm:{t:'Rhythm echo',sub:'Ballet',ac:'The Arts: Music F–2 (rhythm reading)',ic:'🥁',st:3,custom:'rhythm'},
+ dance:{t:'Make a dance',sub:'Ballet',ac:'Dance + algorithms: sequence and repeat',ic:'✨',st:2,custom:'dance'}};
+SK.sink.t='Sink or float?';SK.sink.ic='🫧';
+const WORLDS=[
+ {id:'maths',t:'Number Lagoon',ic:'🔢',c:'#ff4f8b',s:['skip','add','place','share','coins','data','time','pattern']},
+ {id:'english',t:'Story Reef',ic:'📖',c:'#7a5cff',s:['infer','phonics','sounds','sight','punct','conj']},
+ {id:'science',t:'Discovery Lab',ic:'🔬',c:'#21a366',s:['sink','needs','changes','forces']},
+ {id:'ai',t:'Robot Cove',ic:'🤖',c:'#1d5fa8',s:['code','teach','aiwise']},
+ {id:'sport',t:'Sports Field',ic:'⚽',c:'#f07b1a',s:['move','feel','team']},
+ {id:'swim',t:'Swim Club',ic:'🏊‍♀️',c:'#06a3c4',s:['skip','safety','strokes','sink']},
+ {id:'ballet',t:'Ballet Studio',ic:'🩰',c:'#d6458f',s:['bwords','dance','rhythm','pattern']}];
+const sk=id=>S.skills[id]||(S.skills[id]={a:0,c:0,lvl:SK[id].st,run:0,last:'',hist:[]});
+function record(id,ok){const s=sk(id);s.a++;if(ok)s.c++;s.hist.push(ok?1:0);if(s.hist.length>20)s.hist.shift();s.last=today();s.run=ok?(s.run>0?s.run+1:1):(s.run<0?s.run-1:-1);if(s.run>=3&&s.lvl<5){s.lvl++;s.run=0;return 'up'}if(s.run<=-2&&s.lvl>1){s.lvl--;s.run=0}return ''}
+function addStars(n){S.stars+=n;const want=Math.floor(S.stars/15);let got=null;while(S.stickers.length<Math.min(want,STICKERS.length)){const left=STICKERS.filter(x=>!S.stickers.includes(x));got=left[0];S.stickers.push(got)}return got}
+const STICKERS=['🐬','🩰','🦄','🐢','🌈','🐠','🦩','🌟','🐳','🎀','🦋','🐨','🌺','🏆','🐙','🍓','🎵','🦘','🐚','👑','🚀','🌙','🦜','🧁','🎨','🐞','🌻','💎','🪐','🐧'];
+function logDay(mins,rounds){const d=today();const x=S.days[d]||(S.days[d]={m:0,r:0});x.m+=mins;x.r+=rounds;if(S.streak.last!==d){const y=new Date();y.setDate(y.getDate()-1);const yd=y.getFullYear()+'-'+String(y.getMonth()+1).padStart(2,'0')+'-'+String(y.getDate()).padStart(2,'0');S.streak.n=S.streak.last===yd?S.streak.n+1:1;S.streak.last=d}}
+
+/* ================= daily plan ================= */
+const FOCUS_ROT=['skip','infer','conj','punct','add','share','skip','infer','code'];
+function plan(){const d=today();if(S.plan&&S.plan.d===d)return S.plan;const n=S.settings.rounds;const idx=Object.keys(S.days).length;const first=FOCUS_ROT[idx%FOCUS_ROT.length];const subs=['Maths','English','Science','AI & coding'];const used=[first];
+ const pickLeast=f=>{const c=Object.keys(SK).filter(k=>f(SK[k])&&!used.includes(k)&&k!=='move'&&k!=='feel');c.sort((a,b)=>(sk(a).a-sk(b).a)||(Math.random()-.5));used.push(c[0]);return c[0]};
+ const items=[first];const fsub=SK[first].sub;items.push(pickLeast(s=>subs.includes(s.sub)&&s.sub!==fsub));if(n>=3)items.push(pickLeast(s=>s.sub==='Ballet'||s.sub==='Swimming'));if(n>=4)items.push(pickLeast(s=>subs.includes(s.sub)));items.push('move');
+ S.plan={d,items:items.slice(0,n+1),done:[]};save();return S.plan}
+
+/* ================= views ================= */
+let VIEW='home';
+function header(){return `<div class="top"><button class="ibtn" data-go="home" aria-label="Home">🏠</button><div class="hi">${S.name?'Hi '+esc(S.name)+'!':'Pip Academy'}</div><span class="pill" aria-label="${S.stars} stars">⭐ ${S.stars}</span><span class="pill" aria-label="streak">🔥 ${S.streak.n}</span><button class="ibtn" data-go="stickers" aria-label="Sticker book">📒</button><button class="ibtn" data-go="gate" aria-label="Grown-ups">🔒</button></div>`}
+function home(){VIEW='home';const p=plan();const left=p.items.filter(i=>!p.done.includes(i));
+ app.innerHTML=header()+`<section class="hero"><div>${PIP}</div><div><h2>${left.length?'Today’s adventure':'All done today!'}</h2><p>${left.length?'Pip has '+p.items.length+' fun missions for you.':'Amazing work! Come back tomorrow, or explore an island.'}</p><div class="plan">${p.items.map(i=>`<span class="${p.done.includes(i)?'done':''}">${SK[i].ic} ${SK[i].t}</span>`).join('')}</div>${left.length?'<button class="big" id="go">Start! ▶</button>':'<button class="big alt" data-go="stickers">See my stickers</button>'}</div></section>
+ <div class="worlds">${WORLDS.map(w=>`<button class="world" style="background:${w.c}" data-world="${w.id}"><b>${w.ic}</b>${w.t}</button>`).join('')}</div>`;
+ const g=$('#go');if(g)g.onclick=()=>{ac();const nx=left[0];startSkill(nx,true)};
+ say(left.length?(S.name?'Hi '+S.name+'! ':'')+'Ready for today’s adventure? Tap start!':'');}
+function world(id){VIEW='world';const w=WORLDS.find(x=>x.id===id);
+ app.innerHTML=header()+`<section class="panel"><div class="ptitle"><span style="font-size:48px">${w.ic}</span><h2 style="color:${w.c}">${w.t}</h2></div><div class="acts">${w.s.map(k=>{const s=sk(k);return `<button class="act" data-skill="${k}"><b>${SK[k].ic}</b><span>${SK[k].t}<small>${SK[k].sub}</small><span class="lv" aria-label="level ${s.lvl}">${[1,2,3,4,5].map(i=>`<i class="${i<=s.lvl?'on':''}"></i>`).join('')}</span></span></button>`}).join('')}</div></section>`;
+ say(w.t);}
+function stickers(){VIEW='stickers';const next=15-(S.stars%15);app.innerHTML=header()+`<section class="panel"><div class="ptitle"><h2>My sticker book</h2></div><p style="font-size:20px">${S.stickers.length} of ${STICKERS.length} stickers. ${S.stickers.length<STICKERS.length?next+' more stars for the next one!':'You found them all!'}</p><div class="stk">${STICKERS.map(s=>S.stickers.includes(s)?`<div>${s}</div>`:'<div class="lock">?</div>').join('')}</div></section>`;say('Your sticker book. '+S.stickers.length+' stickers!')}
+
+/* ================= quiz engine ================= */
+let RUN=null;
+function later(fn,ms){const r=RUN;return window.setTimeout(()=>{if(RUN===r)fn()},ms)}
+function startSkill(id,fromPlan){ac();RUN={id,fromPlan,i:0,n:5,ok:0,res:[],t0:Date.now(),up:false};
+ const c=SK[id].custom;if(c)return CUSTOM[c]();nextQ()}
+function qbar(){return `<div class="qbar"><button class="ibtn" id="quit" aria-label="Stop">✖</button><div class="dots">${Array.from({length:RUN.n},(_,i)=>`<i class="${RUN.res[i]===1?'ok':RUN.res[i]===0?'no':''} ${i===RUN.i?'now':''}"></i>`).join('')}</div><span class="pill">${SK[RUN.id].ic}</span></div>`}
+function bindQuit(){$('#quit').onclick=()=>{try{speechSynthesis.cancel()}catch(e){}RUN=null;home()}}
+function nextQ(){if(RUN.i>=RUN.n)return finish();const lvl=sk(RUN.id).lvl;const q=SK[RUN.id].gen(lvl);RUN.q=q;showQ(q,(ok)=>{RUN.res[RUN.i]=ok?1:0;if(ok)RUN.ok++;if(record(RUN.id,ok)==='up')RUN.up=true;save();
+ const follow=ok&&q.clue?()=>showFollow(q.clue,'clue'):ok&&q.explain&&Math.random()<.45?()=>showFollow({q:'How did you work it out?',opts:q.explain,any:true},'explain'):null;
+ if(follow)later(follow,1100);else later(()=>{RUN.i++;nextQ()},ok?1100:1900)})}
+function showQ(q,done){let tries=0;const html=q.html;
+ app.innerHTML=qbar()+`<section class="qcard"><button class="say" id="say" aria-label="Read aloud">🔊</button>${q.story?`<div class="story">${esc(q.story)}</div>`:''}<div class="qtext">${esc(q.q)}</div>${q.vis?`<div class="vis">${q.vis}</div>`:''}<div class="opts ${q.opts.length>2&&q.sm&&q.opts.some(o=>o.length>22)?'one':''}">${q.opts.map((o,i)=>`<button class="opt ${q.sm?'sm':''}" data-i="${i}">${html?o:esc(o)}</button>`).join('')}</div><div class="fb" id="fb"></div></section>`;
+ bindQuit();const speak=()=>say(q.say||q.q);$('#say').onclick=speak;if(S.settings.auto)speak();
+ app.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{const i=+b.dataset.i;if(i===q.ans){b.classList.add('right');app.querySelectorAll('.opt').forEach(x=>x.disabled=true);sfx.good();const praise=tries?'You got it!':P(['Brilliant!','Yes!','Super!','Well done!','Fantastic!','You are a star!']);$('#fb').textContent='⭐ '+praise+(q.why&&tries?' '+q.why:'');say(praise+(q.why&&tries?' '+q.why:''));done(tries===0)}
+  else{tries++;b.classList.add('wrong');b.disabled=true;sfx.bad();if(tries>=2){const r=app.querySelectorAll('.opt')[q.ans];r.classList.add('right');app.querySelectorAll('.opt').forEach(x=>x.disabled=true);const m='The answer is '+(html?'this one':q.opts[q.ans])+'. '+(q.why||'');$('#fb').textContent=m;say(m);done(false)}else{$('#fb').textContent='Good try! Have another go.';say('Good try! Have another go.')}}})}
+function showFollow(f,kind){app.innerHTML=qbar()+`<section class="qcard"><button class="say" id="say">🔊</button><div class="qtext">${esc(f.q)}</div><div class="opts one">${f.opts.map((o,i)=>`<button class="opt sm" data-i="${i}">${esc(o)}</button>`).join('')}</div><div class="fb" id="fb"></div></section>`;bindQuit();$('#say').onclick=()=>say(f.q);say(f.q);
+ app.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{const i=+b.dataset.i;const ex=S.explain;if(kind==='explain'){ex[f.opts[i]]=(ex[f.opts[i]]||0)+1;ex._n=(ex._n||0)+1;b.classList.add('right');sfx.good();const m='Great maths talk! Explaining how you solved it is what real mathematicians do.';$('#fb').textContent=m;say(m)}
+  else{const ok=i===f.ans;ex._clue=(ex._clue||0)+1;if(ok)ex._clueok=(ex._clueok||0)+1;b.classList.add(ok?'right':'wrong');app.querySelectorAll('.opt')[f.ans].classList.add('right');const m=ok?'Yes! That clue tells us the answer. Great detective work!':'Good thinking. The best clue is the green one.';$('#fb').textContent=m;say(m);ok?sfx.good():0}
+  save();app.querySelectorAll('.opt').forEach(x=>x.disabled=true);later(()=>{RUN.i++;nextQ()},2600)})}
+function finish(extraStars){const s=extraStars!=null?extraStars:RUN.ok+(RUN.ok===RUN.n?2:0);const st=addStars(s);const mins=Math.max(1,Math.round((Date.now()-RUN.t0)/60000));logDay(mins,1);
+ if(RUN.fromPlan||(S.plan&&S.plan.d===today()&&S.plan.items.includes(RUN.id))){if(!S.plan.done.includes(RUN.id))S.plan.done.push(RUN.id)}save();sfx.win();confetti();
+ const p=plan();const nx=p.items.find(i=>!p.done.includes(i));
+ app.innerHTML=`<section class="panel celebrate"><div class="bounce">${PIP}</div><h2 style="font-size:clamp(28px,6vw,44px);color:var(--deep)">${s>=5?'Superstar!':'Great effort!'}</h2><div class="stars">${'⭐'.repeat(Math.min(s,7))}</div><p style="font-size:22px">You earned ${s} star${s==1?'':'s'}.${RUN.up?' You moved up a level!':''}</p>${st?`<p style="font-size:24px;font-weight:800">New sticker! <span style="font-size:60px">${st}</span></p>`:''}<div class="row">${nx?`<button class="big" id="nx">Next mission ▶</button>`:''}<button class="big ${nx?'alt':''}" id="again">Play again</button><button class="big blue" data-go="home">Home</button></div></section>`;
+ say((s>=5?'Superstar! ':'Great effort! ')+'You earned '+s+' stars.'+(RUN.up?' You moved up a level!':'')+(st?' And a new sticker!':''));
+ const n=$('#nx');if(n)n.onclick=()=>startSkill(nx,true);$('#again').onclick=()=>startSkill(RUN.id,false)}
+
+/* ================= custom activities ================= */
+const CUSTOM={};
+const SINK=[['🍎','An apple','float','Apples have air inside, so they float.'],['🪙','A coin','sink','Metal coins are heavy for their size.'],['🦆','A rubber duck','float','It is light and full of air.'],['🔑','A key','sink','Metal keys sink.'],['🍃','A leaf','float','Leaves are very light.'],['🪨','A rock','sink','Rocks are heavy for their size.'],['🍊','An orange with its peel on','float','The peel is full of tiny air pockets, like a life jacket! Peeled, it sinks.'],['🥄','A metal spoon','sink','Metal spoons sink.'],['🍇','A grape','sink','Grapes are a bit heavier than water.'],['🧊','An ice cube','float','Ice is lighter than water, so it floats.'],['🏐','A beach ball','float','It is full of air.'],['🥚','A fresh egg','sink','Fresh eggs sink. Old eggs float!'],['🪵','A piece of wood','float','Most wood floats.'],['🖍️','A crayon','sink','Most crayons slowly sink.']];
+CUSTOM.sink=()=>{const items=shuf(SINK).slice(0,5);let i=0;RUN.n=5;
+ const show=()=>{if(i>=5)return finish();RUN.i=i;const it=items[i];app.innerHTML=qbar()+`<section class="qcard"><button class="say" id="say">🔊</button><div class="qtext">Predict! Will ${it[1].toLowerCase()} sink or float?</div><div class="vis" style="font-size:90px">${it[0]}</div><div class="opts"><button class="opt" data-a="sink">⬇️ Sink</button><button class="opt" data-a="float">🛟 Float</button></div><div class="fb" id="fb"></div></section>`;bindQuit();const q='Predict! Will '+it[1]+' sink or float?';$('#say').onclick=()=>say(q);say(q);
+  app.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{const ok=b.dataset.a===it[2];app.querySelectorAll('.opt').forEach(x=>{x.disabled=true;if(x.dataset.a===it[2])x.classList.add('right')});if(!ok)b.classList.add('wrong');S.predictions.n++;if(ok)S.predictions.ok++;RUN.res[i]=ok?1:0;if(ok)RUN.ok++;record('sink',ok);save();
+   const m=(ok?'Your prediction was right! ':'Surprise! Scientists are often surprised. ')+'It '+(it[2]==='float'?'floats':'sinks')+'. '+it[3];$('#fb').textContent=m;ok?sfx.good():sfx.bad();
+   $('#fb').insertAdjacentHTML('afterend','<div class="row"><button class="big blue" id="n">Next ▶</button></div>');$('#n').onclick=()=>{i++;show()};say(m)})};show()};
+
+CUSTOM.code=()=>{let i=0;RUN.n=4;const lvl=sk('code').lvl;
+ const make=()=>{const N=lvl<=2?4:5;for(let t=0;t<200;t++){const rocks=new Set();const nr=lvl<=1?0:lvl==2?1:lvl==3?3:lvl==4?4:6;const start=[R(0,N-1),R(0,N-1)];let goal;do{goal=[R(0,N-1),R(0,N-1)]}while(goal[0]==start[0]&&goal[1]==start[1]);
+   const d=Math.abs(goal[0]-start[0])+Math.abs(goal[1]-start[1]);if(lvl<=1&&(goal[0]!==start[0]&&goal[1]!==start[1]||d>3))continue;if(lvl>=3&&d<3)continue;
+   while(rocks.size<nr){const r=[R(0,N-1),R(0,N-1)];if((r[0]!=start[0]||r[1]!=start[1])&&(r[0]!=goal[0]||r[1]!=goal[1]))rocks.add(r.join(','))}
+   const dist=bfs(N,start,goal,rocks);if(dist>0&&dist<=(lvl<=2?4:8))return{N,start,goal,rocks,dist}}return{N:4,start:[0,0],goal:[0,2],rocks:new Set(),dist:2}};
+ const bfs=(N,s,g,rocks)=>{const q=[[s[0],s[1],0]],seen=new Set([s.join(',')]);while(q.length){const[x,y,d]=q.shift();if(x==g[0]&&y==g[1])return d;for(const[dx,dy] of [[1,0],[-1,0],[0,1],[0,-1]]){const nx=x+dx,ny=y+dy,k=nx+','+ny;if(nx<0||ny<0||nx>=N||ny>=N||rocks.has(k)||seen.has(k))continue;seen.add(k);q.push([nx,ny,d+1])}}return -1};
+ const DIR={'⬆️':[0,-1],'⬇️':[0,1],'⬅️':[-1,0],'➡️':[1,0]};
+ const draw=(L,pos,prog,predict)=>{const cells=[];for(let y=0;y<L.N;y++)for(let x=0;x<L.N;x++){const k=x+','+y;let c='';if(L.rocks.has(k))c='🪨';if(x==L.goal[0]&&y==L.goal[1])c='🐟';if(pos[0]==x&&pos[1]==y)c='🦫';if(predict&&predict[k])c=`<span style="color:var(--pink)">${predict[k]}</span>`+(c&&c!=='🦫'?'':'');if(predict&&predict[k]&&pos[0]==x&&pos[1]==y)c='🦫'+predict[k];cells.push(`<i>${c}</i>`)}return `<div class="grid" style="grid-template-columns:repeat(${L.N},minmax(0,1fr))">${cells.join('')}</div>`};
+ const round=()=>{if(i>=RUN.n)return finish();RUN.i=i;const L=make();const predictMode=i%2===1;
+  if(predictMode){// make a program from start, then ask where it ends
+   let pos=L.start.slice(),prog=[];const keys=Object.keys(DIR);let guard=0;while(prog.length<Math.min(2+lvl,6)&&guard++<100){const k=P(keys);const nx=[pos[0]+DIR[k][0],pos[1]+DIR[k][1]];if(nx[0]<0||nx[1]<0||nx[0]>=L.N||nx[1]>=L.N||L.rocks.has(nx.join(',')))continue;prog.push(k);pos=nx}
+   const end=pos.join(',');const cand=new Set([end]);let g2=0;while(cand.size<3&&g2++<50){const c=[R(0,L.N-1),R(0,L.N-1)].join(',');if(!L.rocks.has(c)&&c!==L.start.join(','))cand.add(c)}const lab=['A','B','C'];const arr=shuf([...cand]);const map={};arr.forEach((c,j)=>map[c]=lab[j]);
+   const L2=Object.assign({},L,{goal:[-1,-1]});
+   app.innerHTML=qbar()+`<section class="qcard"><button class="say" id="say">🔊</button><div class="qtext">Predict! Where will Pip end up?</div><div class="prog">${prog.join(' ')}</div>${draw(L2,L.start,prog,map)}<div class="opts" style="grid-template-columns:repeat(3,minmax(0,1fr))">${lab.slice(0,arr.length).map(l=>`<button class="opt" data-l="${l}">${l}</button>`).join('')}</div><div class="fb" id="fb"></div></section>`;bindQuit();const t='Read the arrows. Predict! Where will Pip end up? A, B or C?';$('#say').onclick=()=>say(t);say(t);
+   app.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{const ok=b.dataset.l===map[end];app.querySelectorAll('.opt').forEach(x=>{x.disabled=true;if(x.dataset.l===map[end])x.classList.add('right')});if(!ok)b.classList.add('wrong');RUN.res[i]=ok?1:0;if(ok)RUN.ok++;if(record('code',ok)==='up')RUN.up=true;save();ok?sfx.good():sfx.bad();const m=ok?'Yes! You read the program like a real coder.':'Pip ends at '+map[end]+'. Follow the arrows one at a time.';$('#fb').textContent=m;say(m);later(()=>{i++;round()},2200)});return}
+  let prog=[];const render=(pos,msg)=>{app.innerHTML=qbar()+`<section class="qcard"><button class="say" id="say">🔊</button><div class="qtext">Code Pip to the fish!</div>${draw(L,pos||L.start,prog)}<div class="prog" aria-label="program">${prog.join(' ')||'<span style="font-size:18px;color:#789">Tap arrows to build your code</span>'}</div><div class="arrows">${Object.keys(DIR).map(k=>`<button data-k="${k}">${k}</button>`).join('')}</div><div class="row"><button class="big alt" id="undo">↩ Undo</button><button class="big" id="run">▶ Go!</button></div><div class="fb" id="fb">${msg||''}</div></section>`;bindQuit();const t='Code Pip to the fish! Tap the arrows, then press Go.';$('#say').onclick=()=>say(t);
+   app.querySelectorAll('.arrows button').forEach(b=>b.onclick=()=>{if(prog.length<12){prog.push(b.dataset.k);sfx.tick();render()}});$('#undo').onclick=()=>{prog.pop();render()};
+   $('#run').onclick=()=>{if(!prog.length)return;let pos=L.start.slice(),s=0;app.querySelectorAll('button:not(#quit)').forEach(x=>x.disabled=true);const step=()=>{if(s>=prog.length){const ok=pos[0]==L.goal[0]&&pos[1]==L.goal[1];if(ok){RUN.res[i]=1;RUN.ok++;if(record('code',true)==='up')RUN.up=true;save();sfx.good();say('Yum! Pip found the fish!');render(pos,'⭐ Yum! Pip found the fish!');app.querySelectorAll('button:not(#quit)').forEach(x=>x.disabled=true);later(()=>{i++;round()},1600)}else{say('Not quite. Fix your code and try again!');RUN.tries=(RUN.tries||0)+1;render(L.start,'Not quite. Debug your code and try again!');if(RUN.tries>=3){RUN.res[i]=0;record('code',false);save();RUN.tries=0;later(()=>{i++;round()},1500)}}return}
+     const d=DIR[prog[s]];const nx=[pos[0]+d[0],pos[1]+d[1]];if(nx[0]<0||nx[1]<0||nx[0]>=L.N||nx[1]>=L.N||L.rocks.has(nx.join(','))){sfx.bad();s=prog.length;render(pos,'Bump! Step '+(prog.length)+' hit something.');later(step,900);return}pos=nx;sfx.tick(true);render(pos);app.querySelectorAll('button:not(#quit)').forEach(x=>x.disabled=true);s++;later(step,450)};step()}};
+  RUN.tries=0;render();say('Code Pip to the fish! Tap the arrows, then press Go.')};round()};
+
+const TEACH=[
+ {q:'Is it a fruit?',train:[['🍎','apple',1,'sweet round tree red'],['🍌','banana',1,'sweet long tree yellow'],['🍇','grapes',1,'sweet round vine purple'],['🥕','carrot',0,'long ground orange crunchy'],['🥦','broccoli',0,'green ground bumpy'],['🧀','cheese',0,'yellow cow salty']],test:[['🍓','strawberry',1,'sweet red round plant'],['🥔','potato',0,'ground round brown'],['🍐','pear',1,'sweet tree green round'],['🍅','tomato',1,'red round vine plant'],['🍞','bread',0,'brown soft baked']]},
+ {q:'Does it live in water?',train:[['🐟','fish',1,'fins scales swims'],['🦈','shark',1,'fins swims grey'],['🐙','octopus',1,'swims arms'],['🐕','dog',0,'fur legs barks'],['🐈','cat',0,'fur legs whiskers'],['🐦','bird',0,'feathers wings legs']],test:[['🐬','dolphin',1,'fins swims grey'],['🐄','cow',0,'fur legs'],['🦀','crab',1,'shell legs swims'],['🦒','giraffe',0,'legs fur tall'],['🐧','penguin',1,'feathers swims wings']]}];
+CUSTOM.teach=()=>{const T=P(TEACH);const labels={};let stage=0;RUN.n=1;
+ const render=()=>{app.innerHTML=qbar()+`<section class="qcard"><button class="say" id="say">🔊</button><div style="display:flex;gap:12px;align-items:center">${BEEP}<div class="qtext" style="margin:0">Teach Beep! ${esc(T.q)}<br><span style="font-size:20px;font-weight:600">Tap each picture: green tick for YES, tap again for NO.</span></div></div><div class="cards" style="margin-top:12px">${T.train.map((t,j)=>`<button data-j="${j}" class="${labels[j]===1?'yes':labels[j]===0?'nope':''}">${t[0]}<small>${labels[j]===1?'✅ yes':labels[j]===0?'❌ no':t[1]}</small></button>`).join('')}</div><div class="row"><button class="big" id="done" ${Object.keys(labels).length<T.train.length?'disabled style="opacity:.5"':''}>Beep, learn! 🤖</button></div></section>`;bindQuit();const t='Teach Beep the robot. '+T.q+' Tap each picture. One tap for yes, two taps for no.';$('#say').onclick=()=>say(t);
+  app.querySelectorAll('.cards button').forEach(b=>b.onclick=()=>{const j=b.dataset.j;labels[j]=labels[j]===1?0:1;sfx.tick();say(T.train[j][1]+(labels[j]?' yes':' no'));render()});$('#done').onclick=()=>{if(Object.keys(labels).length<T.train.length)return;test()}};
+ const guess=f=>{const fs=f.split(' ');let best=-1,lab=0;T.train.forEach((t,j)=>{const sc=t[3].split(' ').filter(x=>fs.includes(x)).length;if(sc>best){best=sc;lab=labels[j]}});return lab};
+ const test=()=>{const right=T.train.filter((t,j)=>labels[j]===t[2]).length;const tests=shuf(T.test).slice(0,4);let k=0,judged=0;
+  const show=()=>{if(k>=tests.length){const stars=2+judged;const m=right===T.train.length?'Beep learned well because you gave it good examples!':'Beep made some mistakes. Some of the examples it learned from were wrong. AI is only as good as its examples!';S.explain._ai=(S.explain._ai||0)+1;save();say(m);app.innerHTML=`<section class="panel celebrate">${BEEP}<h2 style="margin:10px 0">${esc(m)}</h2><p style="font-size:20px">Big idea: AI learns patterns from examples. It can still be wrong, so we always check.</p><div class="row"><button class="big" id="fin">Collect stars ⭐</button></div></section>`;$('#fin').onclick=()=>{RUN.ok=stars;record('teach',right>=T.train.length-1);finish(stars)};return}
+   const t=tests[k];const g=guess(t[3]);app.innerHTML=qbar()+`<section class="qcard"><div style="display:flex;gap:12px;align-items:center">${BEEP}<div class="qtext" style="margin:0">Beep says: "${esc(t[1])}? ${g?'YES':'NO'}!"</div></div><div class="vis" style="font-size:90px">${t[0]}</div><div class="qtext" style="font-size:24px">Is Beep right?</div><div class="opts"><button class="opt" data-a="1">👍 Right</button><button class="opt" data-a="0">👎 Wrong</button></div><div class="fb" id="fb"></div></section>`;bindQuit();say('Beep says: '+t[1]+'? '+(g?'yes':'no')+'! Is Beep right?');
+   app.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{const beepRight=g===t[2];const ok=(b.dataset.a==='1')===beepRight;if(ok)judged++;b.classList.add(ok?'right':'wrong');app.querySelectorAll('.opt').forEach(x=>x.disabled=true);const m=(ok?'Good checking! ':'Hmm, look again. ')+(beepRight?'Beep was right.':'Beep was wrong! '+(t[1]==='tomato'?'A tomato is really a fruit, because it has seeds!':t[1]==='penguin'?'Penguins are birds, but they live in the sea!':'It only knows its examples.'));$('#fb').textContent=m;ok?sfx.good():sfx.bad();say(m);later(()=>{k++;show()},3000)})};show()};
+ render();say('Teach Beep the robot. '+T.q+' Tap each picture. One tap for yes, two taps for no.')};
+
+const MOVES=[['Flamingo balance','Stand on one leg like a flamingo. Arms out like a ballerina. Then swap legs!',10,1],['Star jumps','Do 10 star jumps. Count by 2s as you go: 2, 4, 6, 8, 10… up to 20!',0],['Hop scotch','Hop 5 times on your right foot, then 5 times on your left.',0],['Frog jumps','Crouch down low and do 6 big frog jumps.',0],['Pliés and relevés','Do 5 pliés, bending your knees, then 5 relevés, rising up on your toes.',0],['Arabesque hold','Balance on one leg with the other leg stretched behind you. Hold it!',8,1],['Freestyle arms','Stand tall and do freestyle arms. Big circles, one after the other!',15],['Bear walk','Walk on your hands and feet like a bear, across the room and back.',0],['Skipping','Skip around the room. Step, hop, step, hop!',15],['Throw and catch','Throw a soft toy up and catch it with soft hands. Try for 10 catches!',0],['Streamline stretch','Squeeze your arms above your head like a swimmer. Stretch up tall!',10],['Tuck jumps','Jump up and pull your knees in. Do 5!',0],['Crab walk','Sit, put your hands behind you, lift your bottom and walk like a crab!',15],['Penguin waddle','Feet together, arms by your sides. Waddle like a penguin!',15]];
+CUSTOM.move=()=>{const set=shuf(MOVES).slice(0,3);let i=0;RUN.n=3;
+ const show=()=>{if(i>=3){S.moves+=3;save();return finish(4)}RUN.i=i;const m=set[i];app.innerHTML=qbar()+`<section class="qcard" style="text-align:center"><button class="say" id="say">🔊</button><div class="qtext" style="margin-right:56px">${esc(m[0])}</div><p style="font-size:24px">${esc(m[1])}</p><div class="timer" id="tm">${m[2]?m[2]:'💪'}</div><div class="row">${m[2]?'<button class="big" id="st">Start timer</button>':''}<button class="big alt" id="ok">I did it! ✅</button></div><p class="note">Move to a clear space. Grown-ups, stay close.</p></section>`;bindQuit();const t=m[0]+'. '+m[1];$('#say').onclick=()=>say(t);say(t);
+  $('#ok').onclick=()=>{RUN.res[i]=1;RUN.ok++;sfx.good();i++;show()};const st=$('#st');if(st)st.onclick=()=>{let n=m[2]*(m[3]?2:1),half=m[2];st.disabled=true;say('Go!');const iv=setInterval(()=>{n--;const e=$('#tm');if(!e){clearInterval(iv);return}e.textContent=n;sfx.tick(n<=3);if(m[3]&&n===half)say('Swap!');if(n<=0){clearInterval(iv);e.textContent='🎉';sfx.win();say('Stop! Well done!')}},1000)}};show()};
+
+const FEEL=[['😀','Happy','That is wonderful! Share your smile with someone today.'],['😌','Calm','Calm is a lovely feeling. Your body is ready to learn.'],['🤩','Excited','Exciting! Big feelings have lots of energy. Let us take one slow breath.'],['😟','Worried','It is OK to feel worried. Let us take slow bubble breaths, like blowing bubbles in the pool. And tell a grown-up.'],['😢','Sad','It is OK to feel sad. A hug and talking to a grown-up can help. Let us breathe together.'],['😠','Cross','Feeling cross is OK. Let us cool down with slow breaths, in through your nose and out like bubbles.']];
+CUSTOM.feel=()=>{RUN.n=3;app.innerHTML=qbar()+`<section class="qcard"><button class="say" id="say">🔊</button><div class="qtext">How are you feeling right now?</div><div class="faces">${FEEL.map((f,i)=>`<button data-i="${i}">${f[0]}<small>${f[1]}</small></button>`).join('')}</div></section>`;bindQuit();say('How are you feeling right now?');$('#say').onclick=()=>say('How are you feeling right now?');
+ app.querySelectorAll('.faces button').forEach(b=>b.onclick=()=>{const f=FEEL[+b.dataset.i];S.moods.push([today(),f[1]]);if(S.moods.length>60)S.moods.shift();save();RUN.res[0]=1;RUN.ok++;
+  app.innerHTML=qbar()+`<section class="qcard" style="text-align:center"><div class="qtext" style="margin:0">${f[0]} ${esc(f[2])}</div><div class="breath" id="br"></div><p id="bt" style="font-size:26px;font-weight:800">Breathe with the bubble</p><div class="row"><button class="big alt" id="nx">Next ▶</button></div></section>`;bindQuit();say(f[2]+' Breathe in as the bubble grows, and out as it shrinks.');
+  let n=0;const br=$('#br');const cyc=()=>{if(!$('#br'))return;br.classList.toggle('in');$('#bt').textContent=br.classList.contains('in')?'Breathe in… 🌬️':'and out… 🫧';if(++n<6)later(cyc,4000)};later(cyc,3500);
+  $('#nx').onclick=()=>{RUN.i=1;const gen=bankGen('team');let k=1;const go=()=>{if(k>2)return finish(3);RUN.i=k;showQ(gen(sk('feel').lvl),ok=>{RUN.res[k]=ok?1:0;if(ok)RUN.ok++;record('feel',ok);save();later(()=>{k++;go()},1600)})};go()}})};
+
+const RH=[['ta'],['ti','ti'],['z']];
+CUSTOM.rhythm=()=>{let i=0;RUN.n=4;const lvl=sk('rhythm').lvl;
+ const mk=()=>{const len=lvl>=5?8:4;const toks=lvl<=2?['ta','titi']:['ta','titi','z'];const p=Array.from({length:len},()=>P(toks));if(p.every(x=>x===p[0]))p[R(0,len-1)]=p[0]==='ta'?'titi':'ta';return p};
+ const play=(p,cb)=>{const c=ac();if(!c){cb&&cb();return}const beat=.62;p.forEach((t,j)=>{if(t==='ta')tone(660,j*beat,.25,'triangle',.25);if(t==='titi'){tone(880,j*beat,.15,'triangle',.25);tone(880,j*beat+beat/2,.15,'triangle',.25)}});later(()=>cb&&cb(),p.length*beat*1000+200)};
+ const nota=p=>`<div class="rh">${p.map(t=>t==='ta'?'<span>ta</span>':t==='titi'?'<span class="ti">ti-ti</span>':'<span class="z">sh</span>').join('')}</div>`;
+ const round=()=>{if(i>=RUN.n)return finish();RUN.i=i;const p=mk();const others=[];let g=0;while(others.length<2&&g++<50){const o=mk();const k=o.join();if(k!==p.join()&&!others.some(x=>x.join()===k))others.push(o)}const opts=shuf([p,...others]);const ans=opts.indexOf(p);
+  app.innerHTML=qbar()+`<section class="qcard"><button class="say" id="say">🔊</button><div class="qtext">Listen to the rhythm. Which one did you hear?</div><div class="row" style="margin:0 0 14px"><button class="big blue" id="pl">▶ Play rhythm</button></div><div class="opts one">${opts.map((o,j)=>`<button class="opt" data-i="${j}">${nota(o)}</button>`).join('')}</div><div class="fb" id="fb"></div><p class="note">ta = one beat, ti-ti = two quick sounds, sh = a quiet beat.</p></section>`;bindQuit();
+  $('#say').onclick=()=>say('Listen to the rhythm. Which one did you hear?');$('#pl').onclick=()=>play(p);say('Listen to the rhythm.',()=>play(p));let tries=0;
+  app.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{const j=+b.dataset.i;if(j===ans){b.classList.add('right');app.querySelectorAll('.opt').forEach(x=>x.disabled=true);sfx.good();const ok=tries===0;RUN.res[i]=ok?1:0;if(ok)RUN.ok++;if(record('rhythm',ok)==='up')RUN.up=true;save();say('Great ears!');later(()=>{i++;round()},1400)}else{tries++;b.classList.add('wrong');b.disabled=true;sfx.bad();say('Listen again.',()=>play(p))}})};round()};
+
+const DMOVES=[['Plié','⬇️','bend your knees'],['Relevé','⬆️','rise on your toes'],['Sauté','🦘','jump'],['Pirouette','🌀','turn around'],['Arabesque','✈️','balance, leg behind'],['Port de bras','🦢','float your arms'],['Chassé','➡️','slide and chase'],['Jeté','💫','leap']];
+CUSTOM.dance=()=>{let seq=[],rep=1;RUN.n=1;
+ const render=()=>{app.innerHTML=qbar()+`<section class="qcard"><button class="say" id="say">🔊</button><div class="qtext">Make your own dance! Pick 4 moves.</div><div class="cards">${DMOVES.map((m,j)=>`<button data-j="${j}">${m[1]}<small>${m[0]}</small></button>`).join('')}</div><div class="prog" style="margin-top:12px">${seq.map(j=>DMOVES[j][1]+' '+DMOVES[j][0]).join(' → ')||'<span style="font-size:18px;color:#789">Your dance goes here</span>'}</div><div class="set"><span style="font-weight:800">Repeat:</span>${[1,2,3].map(n=>`<button class="${rep===n?'on':''}" data-r="${n}">${n} time${n>1?'s':''}</button>`).join('')}</div><div class="row"><button class="big alt" id="clr">Clear</button><button class="big" id="go" ${seq.length<4?'disabled style="opacity:.5"':''}>Perform! 🩰</button></div></section>`;bindQuit();const t='Make your own dance! Pick 4 moves, then choose how many times to repeat it.';$('#say').onclick=()=>say(t);
+  app.querySelectorAll('.cards button').forEach(b=>b.onclick=()=>{if(seq.length<4){seq.push(+b.dataset.j);say(DMOVES[+b.dataset.j][0]);render()}});app.querySelectorAll('[data-r]').forEach(b=>b.onclick=()=>{rep=+b.dataset.r;render()});$('#clr').onclick=()=>{seq=[];render()};$('#go').onclick=()=>{if(seq.length===4)perform()}};
+ const perform=()=>{const full=[];for(let r=0;r<rep;r++)full.push(...seq);let k=0;const beat=.55;
+  const melody=[523,587,659,784,659,587,523,392];
+  const next=()=>{if(!$('#stage'))return;if(k>=full.length){$('#stage').innerHTML=`<div style="font-size:90px">🙇‍♀️</div><div class="qtext" style="margin:0">Révérence! Take a bow.</div>`;say('Révérence! Take a bow. Bravo!');sfx.win();later(()=>{if($('#stage')){RUN.ok=3;record('dance',true);finish(4)}},3200);return}
+   const m=DMOVES[full[k]];$('#stage').innerHTML=`<div style="font-size:110px">${m[1]}</div><div class="qtext" style="margin:0">${m[0]}</div><p style="font-size:22px">${m[2]}</p><div class="timer" id="cnt" style="font-size:60px">1</div>`;say(m[0]);
+   for(let c=0;c<4;c++){tone(melody[(k*4+c)%8],c*beat+.2,.35,'triangle',.14);later(()=>{const e=$('#cnt');if(e)e.textContent=c+1},(c*beat+.2)*1000)}k++;later(next,4*beat*1000+500)};
+  app.innerHTML=qbar()+`<section class="qcard" style="text-align:center"><p style="font-size:20px">Your dance is an algorithm: steps in order${rep>1?', repeated '+rep+' times (a loop!)':''}.</p><div id="stage"><div class="qtext" style="margin:0">Get ready… first position!</div></div></section>`;bindQuit();say('Get ready. First position!',()=>later(next,300))};
+ render();say('Make your own dance! Pick 4 moves.')};
+
+/* ================= grown-ups ================= */
+function gate(){VIEW='gate';const a=R(6,9),b=R(6,9);let v='';const draw=()=>{app.innerHTML=header()+`<section class="panel" style="text-align:center"><h2>Grown-ups only</h2><p style="font-size:20px">What is ${a} × ${b}?</p><div class="timer" style="font-size:54px;min-height:60px">${v||'&nbsp;'}</div><div class="keypad">${[1,2,3,4,5,6,7,8,9,'⌫',0,'OK'].map(k=>`<button data-k="${k}">${k}</button>`).join('')}</div></section>`;
+ app.querySelectorAll('.keypad button').forEach(b=>b.onclick=()=>{const k=b.dataset.k;if(k==='⌫')v=v.slice(0,-1);else if(k==='OK'){if(+v===a*b)return parent();v=''}else if(v.length<3)v+=k;draw()})};draw();speechSynthesis&&speechSynthesis.cancel()}
+const FOCUS=[
+ {k:'Skip-counting patterns',why:'Teacher’s named next step in Maths (“identifying and extending skip-counting patterns”).',skills:['skip'],code:'AC9M1A01'},
+ {k:'Explaining maths thinking',why:'Teacher: “developing her ability to explain and justify her thinking using mathematical language.”',explain:true,code:'Proficiency: reasoning'},
+ {k:'Making inferences',why:'English: “learning to make simple inferences by drawing on clues.” Includes “Which clue helped you?” follow-ups.',skills:['infer'],clue:true,code:'AC9E1LY05'},
+ {k:'Joining ideas with conjunctions',why:'English: “starting to use conjunctions to extend her ideas.” This is Year 2 content, so it is a stretch.',skills:['conj'],code:'Year 2 stretch'},
+ {k:'Punctuation',why:'English: “increased awareness of punctuation … applying it more purposefully.”',skills:['punct'],code:'AC9E1LA10'},
+ {k:'Gross motor skills',why:'HPE gross motor was “Demonstrating”, her lowest band with personal health. Off-screen movement only.',moves:true,code:'HPE F–2'},
+ {k:'Personal & social health',why:'HPE personal, social and community health was “Demonstrating”.',skills:['feel','team','safety'],code:'HPE F–2'},
+ {k:'Inquiry: predict and check',why:'Science inquiry was Advancing; Humanities inquiry was “Demonstrating”. Practises predicting, then comparing.',skills:['sink'],pred:true,code:'AC9S1I01 · AC9S1I05'}];
+function stat(ids){let a=0,c=0,h=[],lv=0;ids.forEach(id=>{const s=sk(id);a+=s.a;c+=s.c;h=h.concat(s.hist);lv=Math.max(lv,s.lvl)});const rec=h.length?Math.round(100*h.reduce((x,y)=>x+y,0)/h.length):null;return{a,c,rec,lv}}
+function status(st){if(st.a<5)return['Just started','#8a99a6'];if(st.rec>=85&&st.lv>=4)return['Beyond Year 1','#7a5cff'];if(st.rec>=75)return['Secure','#21a366'];return['Practising','#f07b1a']}
+function parent(){VIEW='parent';const days=Object.keys(S.days).sort();const mins=days.reduce((s,d)=>s+S.days[d].m,0);const rounds=days.reduce((s,d)=>s+S.days[d].r,0);
+ const fa=FOCUS.map(f=>{let body='',st;if(f.explain){const n=S.explain._n||0;const strat=Object.entries(S.explain).filter(([k])=>!k.startsWith('_')).sort((a,b)=>b[1]-a[1]);body=`<p>${n} explanations given. ${strat.length?'Most used: '+strat.slice(0,3).map(([k,v])=>esc(k.toLowerCase())+' ('+v+')').join(', ')+'.':''} ${strat.find(([k])=>/just knew/i.test(k))&&(S.explain['I just knew it']||0)>n/2?'She mostly picks “I just knew it”. Ask her to say <i>how</i> she knew.':''}</p>`;st=n<3?['Just started','#8a99a6']:['Practising','#f07b1a'];if(n>=10&&(S.explain['I just knew it']||0)<n/2)st=['Secure','#21a366']}
+  else if(f.moves){body=`<p>${S.moves} movement challenges completed.</p>`;st=S.moves<6?['Just started','#8a99a6']:S.moves<30?['Practising','#f07b1a']:['Secure','#21a366']}
+  else{const s=stat(f.skills);st=status(s);body=`<div class="bar"><i style="width:${s.rec||0}%"></i></div><p>${s.a} questions · recent accuracy ${s.rec==null?'–':s.rec+'%'} · level ${s.lv} of 5 (3 = Year 1 standard, 4–5 = Year 2 stretch)</p>`;if(f.clue&&S.explain._clue)body+=`<p>Clue questions: ${S.explain._clueok||0} of ${S.explain._clue} correct.</p>`;if(f.pred&&S.predictions.n)body+=`<p>Predictions: ${S.predictions.ok} of ${S.predictions.n} matched the result.</p>`}
+  return `<div class="fa"><header><span>${esc(f.k)}</span><span class="tag" style="background:${st[1]}">${st[0]}</span></header><p class="note">${esc(f.why)} · ${esc(f.code)}</p>${body}</div>`}).join('');
+ const rows=Object.keys(SK).map(id=>{const s=sk(id);const rec=s.hist.length?Math.round(100*s.hist.reduce((a,b)=>a+b,0)/s.hist.length)+'%':'–';return `<tr><td>${SK[id].ic} ${esc(SK[id].t)}</td><td>${esc(SK[id].sub)}</td><td>${esc(SK[id].ac)}</td><td>${s.a}</td><td>${rec}</td><td>${s.lvl}</td></tr>`}).join('');
+ const moods=S.moods.slice(-10).reverse().map(m=>`${esc(m[0])}: ${esc(m[1])}`).join(' · ')||'No check-ins yet.';
+ const last7=Array.from({length:7},(_,i)=>{const d=new Date();d.setDate(d.getDate()-6+i);const k=d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');return[d.toLocaleDateString('en-AU',{weekday:'short'}),S.days[k]?S.days[k].m:0]});const mx=Math.max(15,...last7.map(x=>x[1]));
+ app.innerHTML=header()+`<section class="panel pv"><h2>Grown-ups: progress</h2><p>Everything here is stored only on this device. Nothing is sent anywhere.</p>
+ <div class="kpis"><div><b>${days.length}</b>days played</div><div><b>${mins}</b>minutes</div><div><b>${rounds}</b>missions</div><div><b>${S.stars}</b>stars</div><div><b>${S.streak.n}</b>day streak</div></div>
+ <h3>Last 7 days (minutes)</h3><div>${last7.map(([d,m])=>`<div style="display:flex;align-items:center;gap:8px"><span style="width:40px">${d}</span><div class="bar" style="flex:1;margin:4px 0"><i style="width:${100*m/mx}%"></i></div><span style="width:30px">${m}</span></div>`).join('')}</div>
+ <h3>Report-card focus areas</h3><p class="note">Built from the Prep Semester 2 report. Her results were mostly Advancing or Extending, so most of these are extension, not catch-up.</p>${fa}
+ <h3>Feelings check-ins</h3><p>${moods}</p>
+ <h3>Every skill</h3><div class="scroll"><table><thead><tr><th>Skill</th><th>Area</th><th>Curriculum link (v9)</th><th>Qs</th><th>Recent</th><th>Level</th></tr></thead><tbody>${rows}</tbody></table></div>
+ <h3>Off-screen ideas this week</h3><ul><li>Skip count by 2s, 5s and 10s while swimming laps, climbing stairs or setting the table.</li><li>At bedtime stories, pause and ask: “How do you think she feels? What clue tells you?”</li><li>After maths homework ask: “How did you work that out? Could you do it another way?”</li><li>Write a 3-sentence recount of swimming or ballet using “and”, “but” and “because”.</li><li>Kick, throw and catch games in the park: her gross motor band was the lowest one, and a screen cannot build that.</li></ul>
+ <h3>Settings</h3>
+ <div class="set"><span>Name</span><input type="text" id="nm" value="${esc(S.name)}" style="font-size:18px;padding:8px 12px;max-width:240px"><button id="svn">Save</button></div>
+ <div class="set"><span>Read aloud</span><button class="${S.settings.voice?'on':''}" data-s="voice">${S.settings.voice?'On':'Off'}</button><span>Auto-read questions</span><button class="${S.settings.auto?'on':''}" data-s="auto">${S.settings.auto?'On':'Off'}</button><button id="tv">Test voice</button></div>
+ <div class="set"><span>Voice speed</span>${[[0.75,'Slow'],[0.9,'Normal'],[1.05,'Quick']].map(([r,l])=>`<button class="${S.settings.rate===r?'on':''}" data-rate="${r}">${l}</button>`).join('')}</div>
+ <div class="set"><span>Missions per day (plus a movement break)</span>${[2,3,4].map(n=>`<button class="${S.settings.rounds===n?'on':''}" data-rounds="${n}">${n}</button>`).join('')}</div>
+ <h3>Copy progress</h3><p class="note">Select and copy this to share with her teacher or save it.</p><textarea readonly id="sum"></textarea>
+ <div class="set"><button class="sbtn" id="cp">Copy</button><button class="sbtn" id="rs" style="background:#fde3e1">Reset all progress</button></div>
+ <p class="note">Curriculum links: Australian Curriculum v9 Year 1 (QCAA alignment documents). Levels start at Year 1 standard and adapt: 3 right in a row moves up, 2 wrong in a row moves down.</p></section>`;
+ $('#sum').value=summary();$('#svn').onclick=()=>{S.name=$('#nm').value.trim().slice(0,20);save();parent()};
+ app.querySelectorAll('[data-s]').forEach(b=>b.onclick=()=>{S.settings[b.dataset.s]=!S.settings[b.dataset.s];save();parent()});app.querySelectorAll('[data-rate]').forEach(b=>b.onclick=()=>{S.settings.rate=+b.dataset.rate;save();parent();say('This is how fast I talk.')});
+ app.querySelectorAll('[data-rounds]').forEach(b=>b.onclick=()=>{S.settings.rounds=+b.dataset.rounds;S.plan=null;save();parent()});$('#tv').onclick=()=>say('Hello! I am Pip the platypus.');
+ $('#cp').onclick=()=>{const t=$('#sum');t.select();try{navigator.clipboard.writeText(t.value).then(()=>{$('#cp').textContent='Copied ✓'},()=>{document.execCommand('copy');$('#cp').textContent='Copied ✓'})}catch(e){document.execCommand('copy')}};
+ let rc=0;$('#rs').onclick=()=>{rc++;if(rc===1){$('#rs').textContent='Tap again to erase everything';return}const nm=S.name;S=DEF();S.name=nm;save();parent()}}
+function summary(){const L=[`Pip Academy progress — ${new Date().toLocaleDateString('en-AU')}`,`Days played: ${Object.keys(S.days).length}, stars: ${S.stars}`,''];Object.keys(SK).forEach(id=>{const s=sk(id);if(s.a)L.push(`${SK[id].t} (${SK[id].ac}): ${s.a} questions, ${Math.round(100*s.c/s.a)}% correct, level ${s.lvl}/5`)});L.push('',`Maths explanations given: ${S.explain._n||0}`,`Movement challenges: ${S.moves}`);return L.join('\n')}
+
+/* ================= onboarding ================= */
+function onboard(){VIEW='onboard';app.innerHTML=`<section class="panel" style="text-align:center"><div class="bounce">${PIP}</div><h2 style="font-size:clamp(28px,6vw,44px);color:var(--deep)">Hello! I am Pip.</h2><p style="font-size:22px">I am a platypus who loves swimming and ballet. What is your name?</p><input type="text" id="nm" autocomplete="off" placeholder="Your name" maxlength="20"><div class="row"><button class="big" id="go">Let’s go! ▶</button></div><p class="note">Grown-ups: the 🔒 button opens progress and settings. Turn the sound on and the silent switch off so Pip can talk.</p></section>`;
+ $('#go').onclick=()=>{ac();S.name=$('#nm').value.trim().slice(0,20);save();say('Hello '+(S.name||'friend')+'! I am Pip. Let us learn and play!');home()}}
+
+/* ================= routing ================= */
+document.addEventListener('click',e=>{const t=e.target.closest('[data-go],[data-world],[data-skill]');if(!t)return;ac();if(t.dataset.go){const g=t.dataset.go;RUN=null;try{speechSynthesis.cancel()}catch(x){}if(g==='home')home();else if(g==='stickers')stickers();else if(g==='gate')gate()}else if(t.dataset.world)world(t.dataset.world);else if(t.dataset.skill)startSkill(t.dataset.skill,false)});
+document.addEventListener('dblclick',e=>e.preventDefault(),{passive:false});
+if('serviceWorker' in navigator&&location.protocol==='https:'){try{navigator.serviceWorker.register('sw.js').catch(()=>{})}catch(e){}}
+S.name||Object.keys(S.days).length?home():onboard();
+}
+</script>
+</body>
+</html>
