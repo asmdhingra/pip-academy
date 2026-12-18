@@ -135,6 +135,19 @@ table{border-collapse:collapse;width:100%;font-size:15px}th,td{text-align:left;p
 .set button.on{background:var(--pool);color:#fff}
 .note{font-size:14px;color:#557}
 textarea{width:100%;min-height:160px;font:14px/1.4 ui-monospace,monospace;border-radius:12px;border:2px solid #cde;padding:10px;-webkit-user-select:text;user-select:text}
+.trail{position:relative;height:110px;overflow:hidden;border-radius:18px;background:linear-gradient(#ffe7a8 0 55%,#c9a227 55%)}
+.walker{position:absolute;bottom:14px;left:100%;font-size:52px;white-space:nowrap;animation:march linear forwards}
+@keyframes march{from{transform:translateX(0)}to{transform:translateX(calc(-100vw - 400px))}}
+.river{position:relative;display:flex;align-items:center;gap:4px;background:linear-gradient(#bfe6f2,#3fa6c9);border-radius:20px;padding:70px 6px 14px;margin-bottom:14px}
+.bank{font-size:34px;flex:none}.path{flex:1;display:flex;justify-content:space-around;gap:4px}
+.stone{width:44px;height:30px;border-radius:50%;background:#8d8d8d;box-shadow:inset 0 -5px 0 #6c6c6c;display:grid;place-items:center;font-weight:900;font-size:14px;color:#fff}
+.stone.done{background:#d9541e;box-shadow:inset 0 -5px 0 #a73d12}
+.cubpos{position:absolute;top:6px;transition:left .8s ease}.cubpos.hop{animation:hop .8s ease}
+@keyframes hop{50%{transform:translateY(-26px) rotate(-8deg)}}
+.stoneopt{background:#d7d3c8;border-radius:50% / 40%;min-height:84px}.opt.sink{animation:sinkr .6s}
+@keyframes sinkr{30%{transform:translateY(10px) rotate(-6deg)}60%{transform:translateY(4px) rotate(5deg)}}
+.savgrid i{background:#f3d68b;cursor:pointer}.savgrid i.found{background:#d8f5e6;animation:bounce .6s}.savgrid i.miss{background:#f0e0c0;opacity:.7}
+@media(prefers-reduced-motion:reduce){.walker{animation:none!important;position:static;display:inline-block}.trail{height:auto;padding:10px}}
 @media(max-width:480px){.top{gap:6px}.top .hi{font-size:20px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.pill{padding:6px 10px;font-size:16px}.ibtn{width:48px;height:48px;font-size:22px;border-radius:14px}.top .ibtn[data-go=home]{display:none}}
 @media(max-width:620px){.hero{grid-template-columns:minmax(0,1fr)}.hero .pip{max-width:170px}.worlds{grid-template-columns:repeat(2,minmax(0,1fr))}.opt{min-height:68px}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
@@ -417,6 +430,24 @@ B.wildlife=[
 [5,'Why do some animals migrate?','To find food or warmth in another place',['To go on holiday','Because they are lost'],'Humpback whales swim past Queensland every winter.','Humpback whales travel thousands of kilometres past Queensland every year.'],
 [5,'An elephant’s trunk is used for…','All of these: smelling, drinking and hugging',['Only smelling','Only drinking'],'A trunk has thousands of muscles.','An elephant’s trunk can smell, drink, lift logs and give hugs.']];
 
+B.safari=[
+[1,'What is a family of lions called?','A pride',['A pod','A flock'],'A pride can have lots of lionesses, cubs and one or two big males.','Lions are the only big cats that live in families. A lion family is called a pride.'],
+[1,'What is a baby lion called?','A cub',['A calf','A joey'],'Cubs are born with spots that fade as they grow.','Baby lions are called cubs. They are born with spotty fur!'],
+[1,'What do lions eat?','Meat',['Grass','Bananas'],'Animals that eat meat are carnivores.','Lions are carnivores. That means they eat meat.'],
+[2,'Who does most of the hunting in a pride?','The lionesses',['The cubs','The hornbills'],'Lionesses hunt together as a team.','The lionesses are the pride’s hunters. They work as a team, like a sports team!'],
+[2,'How far away can a lion’s roar be heard?','About 8 kilometres',['Only 1 metre','All the way to the moon'],'That is like hearing it from the other side of a whole city.','A lion’s roar is so loud it can be heard 8 kilometres away.'],
+[2,'Why do meerkats stand up tall on their back legs?','To look out for danger',['To dance','To reach the clouds'],'The lookout barks a warning if it sees an eagle.','Meerkats take turns being the lookout. If danger comes, the lookout gives a loud bark and everyone dives into their burrow!'],
+[3,'How does a warthog eat short grass?','It kneels on its front knees',['It stands on its head','It uses a spoon'],'Warthogs have tough pads on their knees.','Warthogs kneel down on their front knees to nibble short grass. They have tough knee pads!'],
+[3,'Why does a hornbill mum seal her nest with mud?','To keep her eggs safe',['To keep out the sun','Because she is shy'],'Dad passes food through a tiny gap.','A hornbill mum seals herself inside a tree hole with mud. Dad feeds her through a little slit.'],
+[3,'Why is a giraffe’s neck so long?','To reach leaves high in trees',['To see the moon','To swim'],'Giraffes eat leaves from tall acacia trees.','Giraffes stretch their long necks to eat leaves from the tops of acacia trees.'],
+[3,'The savanna has a wet season and a…','Dry season',['Snow season','Ice season'],'In the dry season, animals travel to find water.','The savanna is a big grassy place with a few trees. It has a rainy season and a long dry season.'],
+[4,'No two zebras have the same…','Stripes',['Ears','Number of legs'],'Stripes are like a zebra’s fingerprint.','Every zebra’s stripes are different, like your fingerprints.'],
+[4,'Who leads an elephant herd?','The oldest female',['The youngest calf','A lion'],'She remembers where the water is, even in dry times.','Elephant herds are led by the oldest, wisest female. She is called the matriarch.'],
+[4,'Why do animals gather at the waterhole in the dry season?','It is one of the few places with water',['To have a party','Because it is cold'],'Water is a basic need of all animals.','In the dry season, waterholes are where all the animals come to drink.'],
+[5,'Lions rest up to 20 hours a day. Why?','To save energy for hunting',['They are bored','They have no legs'],'Hunting uses a lot of energy in the heat.','Lions sleep up to 20 hours a day in the hot sun.'],
+[5,'What helps wild lions survive?','Protecting the grasslands they live in',['Keeping them as pets','Building roads everywhere'],'Lions need big, wild spaces.','Wild lions are disappearing because their grasslands are shrinking.'],
+[5,'Why are lion cubs born with spots?','To help them hide in the grass',['To look funny','Because they are cold'],'Hiding by blending in is called camouflage.','Spotty fur helps young cubs blend into the grass and stay safe.']];
+
 /* ================= generators ================= */
 const recent={};
 function bankGen(id){return lvl=>{const bank=B[id];const r=recent[id]||(recent[id]=[]);let pool=bank.filter(b=>b[0]<=lvl&&b[0]>=lvl-1&&!r.includes(b[1]));if(pool.length<2)pool=bank.filter(b=>b[0]<=lvl&&!r.includes(b[1]));if(!pool.length){r.length=0;pool=bank.filter(b=>b[0]<=lvl)}const b=P(pool);r.push(b[1]);if(r.length>6)r.shift();return mkq(b[1],b[2],b[3],{why:b[4],sm:String(b[2]).length>12||b[3].some(x=>x.length>12),n:b[3].length+1,story:b[5]?'💡 '+b[5]:undefined,say:b[5]?b[5]+' '+b[1]:undefined,host:id==='susan'?SUSAN:''})}}
@@ -553,6 +584,7 @@ const WORLDS=[
  {id:'sport',t:'Sports Field',ic:'⚽',c:'#f07b1a',s:['move','feel','team']},
  {id:'swim',t:'Swim Club',ic:'🏊‍♀️',c:'#06a3c4',s:['skip','safety','strokes','sink']},
  {id:'ballet',t:'Ballet Studio',ic:'🩰',c:'#d6458f',s:['bwords','dance','rhythm','pattern']},
+ {id:'savanna',t:'Savanna Sunrise',ic:'🦁',c:'#d9541e',s:['herd','jump','roar','safari']},
  {id:'wild',t:'Wild World',ic:'🐾',c:'#2e8b57',s:['susan','dolphins','amphib','wildlife']},
  {id:'games',t:'Game Park',ic:'🎮',c:'#c2410c',s:['bubbles','memory','echo']},
  {id:'journal',t:'My Journal',ic:'✏️',c:'#5b6b7a',s:['write']}];
@@ -566,7 +598,7 @@ function logDay(mins,rounds){const d=today();const x=S.days[d]||(S.days[d]={m:0,
 const FOCUS_ROT=['skip','infer','conj','punct','add','share','skip','infer','code'];
 function plan(){const d=today();if(S.plan&&S.plan.d===d)return S.plan;const n=S.settings.rounds;const idx=Object.keys(S.days).length;const first=FOCUS_ROT[idx%FOCUS_ROT.length];const subs=['Maths','English','Science','AI & coding'];const used=[first];
  const pickLeast=f=>{const c=Object.keys(SK).filter(k=>f(SK[k])&&!used.includes(k)&&k!=='move'&&k!=='feel');c.sort((a,b)=>(sk(a).a-sk(b).a)||(Math.random()-.5));used.push(c[0]);return c[0]};
- const items=[first];const fsub=SK[first].sub;items.push(pickLeast(s=>subs.includes(s.sub)&&s.sub!==fsub));if(n>=3)items.push(pickLeast(s=>s.sub==='Ballet'||s.sub==='Swimming'||s.sub==='Wildlife'));if(n>=4)items.push(pickLeast(s=>subs.includes(s.sub)));items.push('move');
+ const items=[first];const fsub=SK[first].sub;items.push(pickLeast(s=>subs.includes(s.sub)&&s.sub!==fsub));if(n>=3)items.push(pickLeast(s=>s.sub==='Ballet'||s.sub==='Swimming'||s.sub==='Wildlife'||s.sub==='Maths & English'));if(n>=4)items.push(pickLeast(s=>subs.includes(s.sub)));items.push('move');
  S.plan={d,items:items.slice(0,n+1),done:[]};save();return S.plan}
 
 /* ================= views ================= */
@@ -578,7 +610,7 @@ function home(){VIEW='home';const p=plan();const left=p.items.filter(i=>!p.done.
  const g=$('#go');if(g)g.onclick=()=>{ac();const nx=left[0];startSkill(nx,true)};
  say(left.length?(S.name?'Hi '+S.name+'! ':'')+'Ready for today’s adventure? Tap start!':'');}
 function world(id){VIEW='world';const w=WORLDS.find(x=>x.id===id);
- app.innerHTML=header()+`<section class="panel"><div class="ptitle"><span style="font-size:48px">${w.ic}</span><h2 style="color:${w.c}">${w.t}</h2></div><div class="acts">${w.s.map(k=>{const s=sk(k);return `<button class="act" data-skill="${k}"><b>${SK[k].ic}</b><span>${SK[k].t}<small>${SK[k].sub}</small><span class="lv" aria-label="level ${s.lvl}">${[1,2,3,4,5].map(i=>`<i class="${i<=s.lvl?'on':''}"></i>`).join('')}</span></span></button>`}).join('')}</div></section>`;
+ app.innerHTML=header()+`<section class="panel"><div class="ptitle"><span style="font-size:48px">${w.ic}</span><h2 style="color:${w.c}">${w.t}</h2></div>${id==='savanna'?`<div style="margin-bottom:14px">${SCENE()}</div>`:''}<div class="acts">${w.s.map(k=>{const s=sk(k);return `<button class="act" data-skill="${k}"><b>${SK[k].ic}</b><span>${SK[k].t}<small>${SK[k].sub}</small><span class="lv" aria-label="level ${s.lvl}">${[1,2,3,4,5].map(i=>`<i class="${i<=s.lvl?'on':''}"></i>`).join('')}</span></span></button>`}).join('')}</div></section>`;
  say(w.t);}
 function stickers(){VIEW='stickers';const next=15-(S.stars%15);app.innerHTML=header()+`<section class="panel"><div class="ptitle"><h2>My sticker book</h2></div><p style="font-size:20px">${S.stickers.length} of ${STICKERS.length} stickers. ${S.stickers.length<STICKERS.length?next+' more stars for the next one!':'You found them all!'}</p><div class="stk">${STICKERS.map(s=>S.stickers.includes(s)?`<div>${s}</div>`:'<div class="lock">?</div>').join('')}</div></section>`;say('Your sticker book. '+S.stickers.length+' stickers!')}
 
@@ -726,6 +758,56 @@ CUSTOM.echo=()=>{RUN.n=1;const seq=[];let pos=0,busy=true;const run=RUN;
  const play=()=>{busy=true;let k=0;const step=()=>{if(RUN!==run)return;if(k>=seq.length){busy=false;pos=0;const f=$('#fb');if(f)f.textContent='Your turn!';return}flash(seq[k]);k++;later(step,650)};later(step,600)};
  const addOne=()=>{seq.push(R(0,3));if(seq.length>=12){RUN.ok=6;record('echo',true);return finish(6)}draw();play()};
  draw();say('Ballet echo! Watch the moves light up, then copy them.',()=>{if(RUN===run&&!seq.length)addOne()});later(()=>{if(!seq.length)addOne()},4000)};
+
+const MEERKAT='<svg viewBox="0 0 40 60" width="1em" height="1.4em" style="vertical-align:middle" aria-label="meerkat"><ellipse cx="20" cy="40" rx="10" ry="18" fill="#c9a06a"/><ellipse cx="20" cy="44" rx="6" ry="12" fill="#e8cfa0"/><circle cx="20" cy="16" r="9" fill="#c9a06a"/><ellipse cx="16" cy="15" rx="3" ry="3.5" fill="#3a2414"/><ellipse cx="24" cy="15" rx="3" ry="3.5" fill="#3a2414"/><circle cx="20" cy="21" r="2" fill="#3a2414"/><path d="M12 32 q-4 6 -2 10 M28 32 q4 6 2 10" stroke="#c9a06a" stroke-width="4" fill="none" stroke-linecap="round"/></svg>';
+/* ================= savanna sunrise ================= */
+const CUB=(w=90)=>`<svg viewBox="0 0 100 100" width="${w}" aria-label="Sunny the lion cub"><circle cx="50" cy="52" r="40" fill="#c4631b"/><g fill="#c4631b"><circle cx="20" cy="30" r="12"/><circle cx="80" cy="30" r="12"/></g><circle cx="22" cy="30" r="7" fill="#f2b04a"/><circle cx="78" cy="30" r="7" fill="#f2b04a"/><circle cx="50" cy="55" r="29" fill="#f2b04a"/><ellipse cx="50" cy="68" rx="15" ry="11" fill="#fbe3b5"/><circle cx="39" cy="50" r="4.5" fill="#2a1a0a"/><circle cx="61" cy="50" r="4.5" fill="#2a1a0a"/><circle cx="40.5" cy="48.5" r="1.5" fill="#fff"/><circle cx="62.5" cy="48.5" r="1.5" fill="#fff"/><path d="M45 61 h10 l-5 6z" fill="#6b3a1a"/><path d="M50 67 q-5 6 -10 2 M50 67 q5 6 10 2" stroke="#6b3a1a" stroke-width="2" fill="none"/><circle cx="32" cy="62" r="4" fill="#ff9b7a" opacity=".6"/><circle cx="68" cy="62" r="4" fill="#ff9b7a" opacity=".6"/><path d="M42 18 q8 -10 16 0" stroke="#c4631b" stroke-width="6" fill="none" stroke-linecap="round"/></svg>`;
+const SCENE=()=>`<svg viewBox="0 0 400 200" style="width:100%;border-radius:22px;display:block" aria-label="Sunrise over the savanna"><defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3b2a6b"><animate attributeName="stop-color" values="#3b2a6b;#e8603c;#ffb347" dur="6s" fill="freeze"/></stop><stop offset="1" stop-color="#e8603c"><animate attributeName="stop-color" values="#e8603c;#ffcf6b;#fff0b8" dur="6s" fill="freeze"/></stop></linearGradient></defs>
+<rect width="400" height="200" fill="url(#sky)"/>
+<circle cx="250" cy="150" r="42" fill="#ffd23f" opacity=".95"><animate attributeName="cy" values="190;95;80" dur="6s" fill="freeze"/></circle>
+<g fill="#5b2c1a" opacity=".55"><path d="M60 40 q6 -6 12 0 q6 -6 12 0" stroke="#5b2c1a" stroke-width="3" fill="none"><animateTransform attributeName="transform" type="translate" values="-80 10;420 -10" dur="14s" repeatCount="indefinite"/></path></g>
+<path d="M0 150 Q100 135 200 148 T400 140 V200 H0Z" fill="#c9a227"/>
+<path d="M0 170 Q120 160 240 172 T400 165 V200 H0Z" fill="#a8841c"/>
+<path d="M30 160 L60 95 L120 88 L140 70 L175 78 L170 110 L150 165Z" fill="#6b3f22"/><path d="M60 95 L120 88 L140 70 L175 78 L172 86 L120 96 L64 102Z" fill="#8a5530"/>
+<g transform="translate(118 40) scale(.36)">${CUB(100).replace(/<svg[^>]*>/,'').replace('</svg>','')}</g>
+<g fill="#3a2414"><rect x="322" y="108" width="6" height="45"/><ellipse cx="325" cy="106" rx="40" ry="9"/><rect x="22" y="130" width="4" height="30"/><ellipse cx="24" cy="128" rx="24" ry="6"/></g>
+<g><animateTransform attributeName="transform" type="translate" values="420 0;-120 0" dur="16s" repeatCount="indefinite"/><text x="0" y="176" font-size="22">🦒</text><text x="34" y="182" font-size="16">🦓</text><text x="56" y="182" font-size="16">🦓</text></g>
+<g font-size="15"><text x="220" y="186">🐗<animateTransform attributeName="transform" type="translate" values="0 0;8 0;0 0" dur="2s" repeatCount="indefinite"/></text><g transform="translate(262 158) scale(.5)"><ellipse cx="20" cy="40" rx="10" ry="18" fill="#c9a06a"/><ellipse cx="20" cy="44" rx="6" ry="12" fill="#e8cfa0"/><circle cx="20" cy="16" r="9" fill="#c9a06a"/><ellipse cx="16" cy="15" rx="3" ry="3.5" fill="#3a2414"/><ellipse cx="24" cy="15" rx="3" ry="3.5" fill="#3a2414"/><circle cx="20" cy="21" r="2" fill="#3a2414"/><path d="M12 32 q-4 6 -2 10 M28 32 q4 6 2 10" stroke="#c9a06a" stroke-width="4" fill="none" stroke-linecap="round"/><animateTransform attributeName="transform" type="translate" values="262 158;262 150;262 158" dur="3s" repeatCount="indefinite"/></g></g>
+</svg>`;
+SK.safari={t:'Savanna safari facts',sub:'Wildlife',ac:'AC9S1U01 · AC9S1U02 (seasons)',ic:'🦓',st:2,gen:bankGen('safari')};
+SK.herd={t:'Count the herd',sub:'Maths',ac:'AC9M1N01 · AC9M1N03 · AC9M1A01',ic:'🦒',st:2,custom:'herd'};
+SK.jump={t:'Cub’s river jump',sub:'Maths & English',ac:'AC9M1A01 · AC9E1LA04 (rhyme)',ic:'🦁',st:2,custom:'jump'};
+SK.roar={t:'Roar of the pride',sub:'Games',ac:'Following directions (AC9M1SP02) · listening',ic:'🌅',st:2,custom:'roar'};
+CUSTOM.herd=()=>{let i=0;RUN.n=5;const lvl=sk('herd').lvl;
+ const mk=()=>{const A=P(['🦓','🦒','🐘','🦬','🦌']);if(lvl<=2){const n=R(3,lvl==1?8:12);return{groups:Array(n).fill([A]),q:`How many ${NAMES[A]} walked past?`,c:n,why:'Count each one as it walks by.'}}
+  if(lvl==3){const k=R(3,7);return{groups:Array(k).fill([A,A]),q:`The ${NAMES[A]} walk in pairs. Count by 2s! How many altogether?`,c:k*2,why:'2, 4, 6, 8… counting by 2s is quicker!'}}
+  if(lvl==4){const B2=P(['🦓','🦒','🐘'].filter(x=>x!==A));const a=R(5,9),b=R(2,a-1);const g=shuf([...Array(a).fill([A]),...Array(b).fill([B2])]);return Math.random()<.5?{groups:g,q:`How many more ${NAMES[A]} than ${NAMES[B2]}?`,c:a-b,why:`${a} take away ${b} is ${a-b}.`}:{groups:g,q:'How many animals altogether?',c:a+b,why:`${a} and ${b} make ${a+b}.`}}
+  const sz=P([5,10]);const k=R(3,sz==5?8:6);return{groups:Array(k).fill(Array(sz).fill(A)),q:`They walk in groups of ${sz}. Count by ${sz}s! How many?`,c:k*sz,why:`Counting by ${sz}s: ${Array.from({length:k},(_,j)=>(j+1)*sz).join(', ')}.`}};
+ const round=()=>{if(i>=RUN.n)return finish();RUN.i=i;const h=mk();const dur=Math.max(6,h.groups.length*1.1+3);
+  const show=()=>{const tr=$('#trail');if(!tr)return;tr.innerHTML=h.groups.map((g,j)=>`<span class="walker" style="animation-duration:${dur}s;animation-delay:${j*1.1}s">${g.join('')}</span>`).join('');};
+  app.innerHTML=qbar()+`<section class="qcard"><button class="say" id="say">🔊</button><div class="qtext">Watch the herd cross the savanna!</div><div id="trail" class="trail"></div><div class="qtext" style="font-size:clamp(20px,4vw,26px);margin-top:10px">${esc(h.q)}</div><div class="row" style="margin:0 0 10px"><button class="sbtn" id="again">👀 Watch again</button></div><div id="ans"></div><div class="fb" id="fb"></div></section>`;bindQuit();
+  $('#say').onclick=()=>say(h.q);$('#again').onclick=show;show();say('Watch the herd! '+h.q);
+  later(()=>{const o=numq(h.q,h.c);$('#ans').innerHTML=`<div class="opts">${o.opts.map((x,j)=>`<button class="opt" data-i="${j}">${x}</button>`).join('')}</div>`;let tries=0;
+   app.querySelectorAll('#ans .opt').forEach(b=>b.onclick=()=>{const j=+b.dataset.i;if(j===o.ans){b.classList.add('right');app.querySelectorAll('#ans .opt').forEach(x=>x.disabled=true);sfx.good();const ok=tries===0;RUN.res[i]=ok?1:0;if(ok)RUN.ok++;if(record('herd',ok)==='up')RUN.up=true;save();$('#fb').textContent='⭐ '+h.why;say('Yes! '+h.why);later(()=>{i++;round()},2200)}else{tries++;b.classList.add('wrong');b.disabled=true;sfx.bad();if(tries>=2){app.querySelectorAll('#ans .opt')[o.ans].classList.add('right');app.querySelectorAll('#ans .opt').forEach(x=>x.disabled=true);RUN.res[i]=0;record('herd',false);save();$('#fb').textContent='It was '+h.c+'. '+h.why;say('It was '+h.c+'. '+h.why);later(()=>{i++;round()},2600)}else{$('#fb').textContent='Try again. You can watch again!';say('Try again. You can watch again!')}}})},Math.min(dur*1000,5000))};
+ round()};
+const NAMES={'🦓':'zebras','🦒':'giraffes','🐘':'elephants','🦬':'buffalo','🦌':'antelope'};
+const RHY=[['cat','hat','dog'],['sun','fun','cup'],['pride','slide','lamp'],['roar','door','rain'],['cub','tub','sock'],['tree','bee','car'],['king','ring','boat'],['rock','sock','fish'],['grass','glass','moon'],['night','light','bell'],['mane','rain','box'],['sand','hand','bird']];
+CUSTOM.jump=()=>{RUN.n=6;const lvl=sk('jump').lvl;let i=0;
+ const word=lvl>=3&&Math.random()<.5;let step,start,back=false;if(!word){if(lvl<=1){step=1;start=R(1,12)}else if(lvl==2){step=P([10,5]);start=0}else if(lvl==3){step=2;start=2*R(0,5)}else if(lvl==4){step=P([2,5,10]);back=true;start=step*R(7,10)}else{step=P([3,4]);start=0}}
+ const seq=Array.from({length:7},(_,k)=>start+(back?-1:1)*step*k);const rh=shuf(RHY).slice(0,6);
+ const round=()=>{RUN.i=i;let label,opts,c;if(i>=6){sfx.win();app.innerHTML=qbar()+`<section class="qcard" style="text-align:center"><div class="qtext" style="margin:0">Sunny made it across! 🎉</div><div class="bounce" style="display:inline-block">${CUB(150)}</div><p style="font-size:22px">The whole pride is cheering!</p><div style="font-size:48px">🦁 🦁 🦁</div></section>`;say('Sunny made it across the river! The whole pride is cheering!');later(()=>finish(),2400);return}
+  if(word){const r=rh[i];c=r[1];label=`Jump to the word that rhymes with "${r[0]}"`;opts=shuf([r[1],r[2],P(RHY.filter(x=>x!==r))[0]])}else{c=seq[i+1];label=`Count ${back?'back ':''}by ${step}s! ${seq.slice(0,i+1).join(', ')}, … which rock comes next?`;opts=uniq([c,c+(back?-1:1)*step,Math.abs(c+P([1,-1]))].map(String));if(opts.length<3)opts=uniq([String(c),String(c+1),String(c+2)]);opts=shuf(opts)}
+  app.innerHTML=qbar()+`<section class="qcard"><button class="say" id="say">🔊</button><div class="qtext">${esc(label)}</div><div class="river"><div class="bank">🌿</div><div class="path">${Array.from({length:6},(_,k)=>`<span class="stone ${k<i?'done':''}">${k<i?(word?'✓':seq[k+1]):''}</span>`).join('')}</div><div class="bank">🌳</div><div class="cubpos" id="cub" style="left:calc(${(i/7)*100}% + 4px)">${CUB(54)}</div></div><div class="opts" style="grid-template-columns:repeat(3,minmax(0,1fr))">${opts.map(o=>`<button class="opt stoneopt" data-v="${esc(o)}">${esc(o)}</button>`).join('')}</div><div class="fb" id="fb"></div></section>`;bindQuit();const t=word?label:label.replace('…','');$('#say').onclick=()=>say(t);say(t);
+  app.querySelectorAll('.stoneopt').forEach(b=>b.onclick=()=>{if(b.dataset.v===String(c)){app.querySelectorAll('.stoneopt').forEach(x=>x.disabled=true);b.classList.add('right');sfx.good();const cb=$('#cub');cb.classList.add('hop');cb.style.left=`calc(${((i+1)/7)*100}% + 4px)`;RUN.res[i]=1;RUN.ok++;if(record('jump',true)==='up')RUN.up=true;save();later(()=>{i++;round()},900)}else{b.classList.add('wrong','sink');b.disabled=true;sfx.bad();$('#fb').textContent='Splash! That rock wobbled. Try another.';say('Splash! Try another rock.');if(!RUN.res[i]&&RUN.res[i]!==0){RUN.res[i]=0;record('jump',false);save()}}})};
+ round()};
+const ROAR=[['meerkat',MEERKAT,'Find the meerkat lookout!'],['warthog','🐗','Find the warthog!'],['hornbill','🐦','Find the hornbill!'],['zebra','🦓','Find the zebra!'],['giraffe','🦒','Find the giraffe!'],['elephant','🐘','Find the elephant!']];
+CUSTOM.roar=()=>{RUN.n=6;let i=0;const lvl=sk('roar').lvl;const N=lvl<=2?3:4;
+ const round=()=>{if(i>=RUN.n){record('roar',RUN.ok>=4);return finish()}RUN.i=i;const cells=Array.from({length:N*N},()=>P(['🌾','🌾','🌿','🪨','🌳']));const t=P(ROAR);const pos=R(0,N*N-1);cells[pos]=t[1];
+  const r=Math.floor(pos/N)+1,c=pos%N+1;const ord=['first','second','third','fourth'];const rowW=['top','middle','bottom'];
+  const clue=lvl<=2?t[2]:lvl<=3?`The ${t[0]} is in the ${N==3?rowW[r-1]:ord[r-1]} row. ${t[2]}`:`Go to row ${r}, then count ${c} across from the left. What is hiding there?`;
+  const mode=lvl>=4;
+  app.innerHTML=qbar()+`<section class="qcard"><button class="say" id="say">🔊</button><div class="qtext">${esc(mode?'Follow the directions!':'Sunny is playing hide and seek.')}</div><p style="font-size:22px;margin:0 0 10px">${esc(clue)}</p><div class="grid savgrid" style="grid-template-columns:repeat(${N},minmax(0,1fr))">${cells.map((e,k)=>`<i data-k="${k}" role="button" tabindex="0">${mode?'❔':e}</i>`).join('')}</div><div class="fb" id="fb"></div></section>`;bindQuit();$('#say').onclick=()=>say(clue);say(clue);let tries=0;
+  app.querySelectorAll('.savgrid i').forEach(el=>el.onclick=()=>{const k=+el.dataset.k;if(k===pos){el.innerHTML=t[1];el.classList.add('found');sfx.good();const ok=tries===0;RUN.res[i]=ok?1:0;if(ok)RUN.ok++;save();$('#fb').textContent='⭐ Found the '+t[0]+'! ROAR!';say('You found the '+t[0]+'! Roar!');later(()=>{i++;round()},1500)}else{tries++;el.classList.add('miss');if(mode)el.innerHTML=cells[k];sfx.bad();$('#fb').textContent=mode?'Not there. Count the rows from the top and the columns from the left.':'Not there. Look again!'}})};round()};
 
 /* ================= grown-ups ================= */
 function gate(){VIEW='gate';const a=R(6,9),b=R(6,9);let v='';const draw=()=>{app.innerHTML=header()+`<section class="panel" style="text-align:center"><h2>Grown-ups only</h2><p style="font-size:20px">What is ${a} × ${b}?</p><div class="timer" style="font-size:54px;min-height:60px">${v||'&nbsp;'}</div><div class="keypad">${[1,2,3,4,5,6,7,8,9,'⌫',0,'OK'].map(k=>`<button data-k="${k}">${k}</button>`).join('')}</div></section>`;
